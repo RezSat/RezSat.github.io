@@ -1,23 +1,15 @@
-# RezSat / Afterimage
+# Yehan Wasura / RezSat
 
-[Desktop capture](docs/afterimage/desktop.webp) · [Phone capture](docs/afterimage/mobile.webp)
+Static portfolio for rezsat.me. The homepage scrolls through six projects. The Work index provides direct links to each project. The prior archive, byte lab, creative coding gallery and résumé remain accessible.
 
-Yehan Wasura’s portfolio. One idea runs through the page. Look at the same information in a different form. The opening prints turn equations into a butterfly, a loop and a flower. The sound study maps bytes from the actual site to notes. The portfolio continues through programming languages, algebra, working software and writing.
+## Edit and test
 
-## Run and test
+- Edit project records and shared HTML in `engine/build.py`, then run `python engine/build.py` from this directory. Commit the generated HTML and sitemap with the source. Hosting serves the committed files directly.
+- Run `node tests/verify.mjs` for route, asset and byte-analysis checks.
+- Serve the repository with `python -m http.server 8181`. Run `python tests/browser.py` using Python Playwright with Chromium. Set CHROME to an executable path if needed.
 
-Serve the repository root with `python -m http.server 8181`. No build step or runtime dependencies.
+## Rendering
 
-- `node tests/verify.mjs` checks local routes, anchors, print budgets and byte-lab fixtures.
-- With Python Playwright and Chromium installed, run `python tests/browser.py` against that server. Set `CHROME` to a local Chromium executable if needed. The graphics test permits software WebGL for one test context only.
-- `python tools/impressions.py` regenerates the six static WebPs with NumPy, SciPy and Pillow. It is an offline authoring tool. The local font subsets have their OFL licenses alongside them.
+`engine/field.js` builds an indexed parametric surface in WebGL. The vertex shader samples each curve to calculate its frame and normals. Scroll position controls the surface, depth and disassembly. Scroll speed controls streak length. A p5.js canvas renders particles and a ribbon fallback. Drag to rotate, tap the model to split it, or swipe horizontally to change chapters. Motion stops offscreen and in background tabs. Reduced motion starts paused.
 
-## Runtime limits
-
-The initial HTML includes the full project index. Native anchors and disclosure controls work without scripting. No analytics, remote fonts or framework hydration. A local Chromium cold load with no HTTP compression measured about 154 KiB at 360 × 800 (2×) and 336 KiB at 1366 × 768 (1×), including fonts and the first print. Alternate prints load on selection. The flower and audio module load on intersection. The sound study opens an audio context only on Play and closes it on Stop, completion or page hide.
-
-A pointer can activate a 240 × 240 shader patch. It targets at most about 30 draws per second, backs off after slow frames and stops 560 ms after input. Coarse pointers, data saver, low reported CPU or memory and denied WebGL use a tap magnifier instead. Reduced motion disables both effects and smooth scrolling. No animation loop runs at rest.
-
-The captures and checks use Chromium emulation. Physical Realme C21 and Latitude 5400 frame pacing, battery draw and peak memory are unmeasured. Before release, check repeated print switches, rapid scrolling, backgrounding during audio and OS motion changes on both devices.
-
-The previous ANOMALY home remains in Git history. Its engineering notes, archive, sketch gallery, byte lab and résumé routes remain intact.
+The local vendor files in v/ are p5.js 1.11.11, GSAP 3.13.0, Anime.js 3.2.2 and Manrope Latin variable. See the corresponding license files and GSAP header. The WebP previews are stills of the shader. The audio example uses the previous design's samples from print/.

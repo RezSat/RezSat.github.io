@@ -8,17 +8,13 @@ for(const path of ["index.html","archive/index.html","lab/index.html","art/index
 }
 for(const id of ["entry","core","systems","compiler","math"])for(const suffix of ["","-p"]){const path=new URL(`chamber-${id}${suffix}.webp`,root);assert(existsSync(path));assert(statSync(path).size<160*1024);const data=readFileSync(path);assert.equal(data.subarray(8,12).toString(),"WEBP")}
 assert.equal(analyze(sample("repeated")).entropy,0);assert.equal(analyze(sample("uniform")).entropy,8);assert.equal(analyze(sample("uniform")).unique,256);assert.equal(analyze(Uint8Array.of(0,255)).entropy,1);assert.equal(hexDump(Uint8Array.of(0,255)),"0000  00 FF");
-const home=readFileSync(new URL("index.html",root),"utf8");for(const id of ["entry","identity","experience","work","project-1","project-2","project-3","project-4","project-5","research","art","education","connect"])assert(home.includes('id="'+id+'"'));assert.match(home,/Explore work/);assert.match(home,/openprocessing\.org\/@rezsat/);console.log("Routes, asset budgets, journey anchors and byte-lab fixtures passed.");
-
-for (const name of ['imago','echo','bloom']) {
-  for (const width of [720,1440]) {
-    const path = new URL('print/'+name+'-'+width+'.webp',root);
-    assert.equal(readFileSync(path).subarray(8,12).toString(),'WEBP');
-    assert(statSync(path).size < (width === 720 ? 125 : 510)*1024, path.pathname);
-  }
+const routes=['','work/','about/','writing/',...['ceylonicus','inman','mathematishia','executable-animator','tools','saturday'].map(slug=>'work/'+slug+'/')]
+for(const route of routes){
+ const html=readFileSync(new URL(route+'index.html',root),'utf8')
+ assert.equal((html.match(/<h1\b/g)||[]).length,1,route)
+ for(const [,url] of html.matchAll(/(?:href|src)="(\/[^"#?]*)/g)){
+   assert(existsSync(new URL(url.slice(1)+(url.endsWith('/')?'index.html':''),root)),route+' missing '+url)
+ }
 }
-const initial = ['index.html','print/imago-720.webp','print/world.mjs','print/world.css',
-  'print/barlow-condensed.woff','print/space-grotesk.woff','print/dm-mono.woff','print/rs.svg'];
-const size = initial.reduce((sum,path)=>sum+statSync(new URL(path,root)).size,0);
-assert(size < 175*1024);
-console.log('Mobile cover, before transport compression: '+size+' bytes');
+assert.equal((readFileSync(new URL('index.html',root),'utf8').match(/<article /g)||[]).length,6)
+console.log('Static routes, project media and byte analysis passed')
