@@ -1,9 +1,10 @@
 // Two live studies. All coordinates are projected from model space each frame.
-;(async()=>{
+async function mountSculpt(signal){
  const canvas=document.querySelector('.sculpt')
  const ctx=canvas.getContext('2d')
  const portrait=canvas.dataset.form==='portrait'
  const mesh=portrait?await fetch('/engine/geometry.json').then(r=>r.json()):null
+ if(signal.aborted)return
  const {sin,cos,PI,pow,abs}=Math
  let x=0,y=0,tx=0,ty=0,pulse=0,t=0
  const size=Math.min(1000,Math.ceil(canvas.clientWidth*Math.min(devicePixelRatio,2)))
@@ -134,9 +135,11 @@
  }
  canvas.onpointerdown=()=>pulse=1
  canvas.onpointerleave=()=>tx=ty=0
- new IntersectionObserver(([e])=>{visible=e.isIntersecting;wake()}).observe(canvas)
- document.addEventListener('visibilitychange',wake)
+ const watch=new IntersectionObserver(([e])=>{visible=e.isIntersecting;wake()})
+ watch.observe(canvas)
+ document.addEventListener('visibilitychange',wake,{signal})
  document.querySelector('.thermal').addEventListener('click',wake)
- reduced.addEventListener('change',wake)
+ reduced.addEventListener('change',wake,{signal})
  wake()
-})()
+ signal.addEventListener('abort',()=>{watch.disconnect();cancelAnimationFrame(raf)})
+}

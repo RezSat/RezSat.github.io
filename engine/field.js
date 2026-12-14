@@ -126,6 +126,7 @@ function gpu(canvas){
  }
 }
 
+function mountField(signal){
 const model=$('.model'),canvas=$('.model canvas'),screenEl=$('.screen'),journey=$('#journey')
 const scenes=[...document.querySelectorAll('.name, .copy article')]
 const ticks=[...document.querySelectorAll('.meter i')]
@@ -137,7 +138,7 @@ function setupGPU(){
  try{render=gpu(canvas)}catch(error){console.warn(error.message);render=null}
 }
 setupGPU()
-canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();render=null;refresh()})
+canvas.addEventListener('webglcontextlost',e=>{if(signal.aborted)return;e.preventDefault();render=null;refresh()})
 canvas.addEventListener('webglcontextrestored',()=>{setupGPU();refresh()})
 function resize(){
  const size=Math.min(compact?600:1250,Math.round(model.clientWidth*Math.min(compact?1.25:2,devicePixelRatio)))
@@ -198,7 +199,7 @@ if(journey){
  addEventListener('keydown',e=>{
    if(!inside||e.metaKey||e.ctrlKey||e.altKey)return
    if(e.key==='ArrowRight'||e.key==='ArrowLeft')travel(active+(e.key==='ArrowRight'?1:-1))
- })
+ },{signal})
 }
 model.onpointerdown=e=>{
  drag=[e.clientX,e.clientY,targetX,targetY]
@@ -246,14 +247,15 @@ function motion(value){
  running();measure()
 }
 $('#motion').onclick=()=>motion(!paused)
-reduced.onchange=e=>motion(e.matches)
-if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
+reduced.addEventListener('change',e=>motion(e.matches),{signal})
+const watch=new IntersectionObserver(([entry])=>{
  inside=entry.isIntersecting
  running();refresh()
-}).observe(screenEl)
-document.addEventListener('visibilitychange',running)
-addEventListener('scroll',measure,{passive:true})
-addEventListener('resize',resize)
+})
+watch.observe(screenEl)
+document.addEventListener('visibilitychange',running,{signal})
+addEventListener('scroll',measure,{passive:true,signal})
+addEventListener('resize',resize,{signal})
 resize()
 motion(paused)
 
@@ -355,7 +357,8 @@ function space(p){
  }
 }
 function start(){
- if(window.p5)new p5(space,$('.space'))
+ if(signal.aborted)return
+ if(window.p5)sketch=new p5(space,$('.space'))
  else {
    const p={randomSeed(){},random:limit=>Math.random()*(limit||1),pixelDensity(){},frameRate(){},
      createCanvas(w,h){const c=document.createElement('canvas');$('.space').append(c);this.drawingContext=c.getContext('2d');this.resizeCanvas(w,h)},
@@ -379,10 +382,19 @@ function start(){
    space(p);p.setup();p.draw()
  }
 }
-if(compact)start()
+if(compact||window.p5)start()
 else {
  const lib=document.createElement('script')
  lib.src='/v/p5.min.js'
  lib.onload=lib.onerror=start
  document.head.append(lib)
+}
+
+ signal.addEventListener('abort',()=>{
+   watch.disconnect()
+   sketch?.noLoop()
+   sketch?.remove?.()
+   if(render)canvas.getContext('webgl')?.getExtension('WEBGL_lose_context')?.loseContext()
+ })
+ return {travel,scenes,get active(){return active},get pos(){return pos},get sketch(){return sketch},get render(){return render},state,interval,canvas}
 }

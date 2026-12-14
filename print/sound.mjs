@@ -1,5 +1,5 @@
 // A small, deterministic sonification, separate from the full Executable Animator.
-export function setup(player) {
+export function setup(player,signal) {
   const bars = player.querySelector('#bars')
   const choice = player.querySelector('select')
   const listen = player.querySelector('button')
@@ -73,8 +73,9 @@ export function setup(player) {
     }
   }
   choice.onchange = update
-  document.addEventListener('visibilitychange', () => { if (document.hidden) stop() })
-  window.addEventListener('pagehide', stop)
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop() },{signal})
+  window.addEventListener('pagehide', stop,{signal})
+  signal?.addEventListener('abort',()=>{request?.abort();stop()})
   player.hidden = false
   update()
 }

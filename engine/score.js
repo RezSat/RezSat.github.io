@@ -1,4 +1,4 @@
-// Original generative score. One clock drives both the bell attacks and the meter.
+// Original generative score. The sound button and audio graph survive internal navigation.
 ;(()=>{
  const button=$('.sound')
  const Audio=window.AudioContext||window.webkitAudioContext
@@ -20,13 +20,13 @@
    echo=ctx.createDelay(1)
    echo.delayTime.value=.47
    const damping=ctx.createBiquadFilter()
-   damping.frequency.value=1550
+   damping.frequency.value=880
    const feedback=ctx.createGain()
    feedback.gain.value=.36
    echo.connect(damping).connect(feedback)
    feedback.connect(master)
    feedback.connect(echo)
-   // Filtered noise follows the flow's turbulence and outlet.
+   // A low wash swells while the screen fills.
    const hiss=ctx.createBufferSource(),buffer=ctx.createBuffer(1,ctx.sampleRate*4,ctx.sampleRate)
    const samples=buffer.getChannelData(0)
    for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1
@@ -39,12 +39,14 @@
    wash.gain.value=0
    hiss.connect(rumble).connect(wash).connect(pan).connect(master)
    hiss.start()
-   window.flowAudio=(energy,outlet,still)=>{
-     if(!enabled)return
+   rumble.frequency.value=450
+   wash.gain.value=.115
+   pan.pan.value=-.28
+   window.swell=cover=>{
      const t=ctx.currentTime
-     rumble.frequency.setTargetAtTime(380+energy*940,t,.14)
-     wash.gain.setTargetAtTime(still?0:.105+.085*energy,t,.13)
-     pan.pan.setTargetAtTime(-.48+.93*outlet,t,.3)
+     rumble.frequency.setTargetAtTime(cover?780:450,t,.48)
+     wash.gain.setTargetAtTime(cover?.21:.115,t,.42)
+     pan.pan.setTargetAtTime(cover?0:-.28,t,.55)
    }
  }
  function tone(frequency,at,attack,tail,level){
@@ -58,14 +60,12 @@
  }
  function hz(note){return 73.416*2**(note/12)}
  function pulse(reverse=false){
-   if(!enabled||document.hidden||ctx.currentTime-last<.32)return
+   if(!enabled||document.hidden||ctx.currentTime-last<1.45)return
    last=ctx.currentTime
    const chord=modes[chapter]
-   const pitch=hz(chord[[2,4,3,1,3,2,4,3][step++%8]]+12)
-   for(const [ratio,level] of [[1,.105],[2.007,.032],[2.98,.012],[4.14,.005]]){
-     tone(pitch*ratio,last+.02,.034,4.8/Math.sqrt(ratio),level)
-   }
-   tone(hz(chord[reverse?2:1]+12),last+.37,.19,3.6,.047)
+   const note=chord[[2,3,1,2,4,2,1,3][step++%8]]
+   tone(hz(note),last+.04,.96,6,.054)
+   tone(hz(note+12),last+.26,1.35,5,.013)
    if(!paused)bars.forEach((bar,i)=>{
      bar.getAnimations().forEach(anim=>anim.cancel())
      bar.animate([{scale:'1 1'},{scale:'1 '+(1.35+Math.sin(i*.67)**2*1.7),background:'#fff',offset:.22},{scale:'1 1'}],
@@ -84,7 +84,7 @@
  }
  function display(){
    button.setAttribute('aria-pressed',enabled)
-   button.setAttribute('aria-label',enabled?'Mute music':'Play music')
+   button.setAttribute('aria-label',enabled?'Mute sound':'Play sound')
    button.querySelector('.caption').textContent=enabled?'Sound on':'Sound off'
  }
  button.onclick=async()=>{
@@ -96,8 +96,8 @@
      if(enabled){
        await ctx.resume()
        if(!enabled)return
-       master.gain.setTargetAtTime(.55,ctx.currentTime,.055)
-       phrase();timer=setInterval(phrase,4400)
+       master.gain.setTargetAtTime(.48,ctx.currentTime,.055)
+       phrase();timer=setInterval(phrase,3800)
      }else{
        master.gain.setTargetAtTime(0,ctx.currentTime,.045)
        setTimeout(()=>{if(!enabled)ctx.suspend()},350)

@@ -13,15 +13,15 @@ function entrances(){
    anime({targets:'.index .row',translateY:[45,0],opacity:[0,1],duration:740,delay:anime.stagger(75),easing:'easeOutQuart'})
  }
 }
-entrances()
+function mount(signal){
 const header=$('header')
 const hero=$('#journey')||$('.screen')
 function updateHeader(){
  header.classList.toggle('solid',scrollY>50 && (!hero||hero.getBoundingClientRect().bottom<innerHeight-50))
 }
-addEventListener('scroll',updateHeader,{passive:true})
+addEventListener('scroll',updateHeader,{passive:true,signal})
 updateHeader()
-if($('.player'))import('/print/sound.mjs').then(m=>m.setup($('.player')))
+if($('.player'))import('/print/sound.mjs').then(m=>!signal.aborted&&m.setup($('.player'),signal))
 const legacy={research:'/writing/',art:'/art/',education:'/about/',experience:'/work/saturday/'}
 if(document.body.classList.contains('home') && Object.hasOwn(legacy,location.hash.slice(1))) location.replace(legacy[location.hash.slice(1)])
 if($('#language')){
@@ -50,47 +50,9 @@ if('IntersectionObserver' in window && window.gsap){
      if(!paused)gsap.from(entry.target,{autoAlpha:0,y:55,rotationX:-12,duration:.78,ease:'power3.out',clearProps:'transform,opacity,visibility'})
    }
  })
- document.querySelectorAll('.story>*,footer .mail,.home .row').forEach(node=>observer.observe(node))
+ signal.addEventListener('abort',()=>observer.disconnect())
+ document.querySelectorAll('.story>*,.home .row').forEach(node=>observer.observe(node))
 }
-
-// Start warming the next document before the metal slats close.
-const root=document.documentElement
-const warmed=new Set()
-function destination(e){
- const a=e.target.closest('a[href]')
- if(!a||a.target||a.download||a.origin!==location.origin||a.pathname===location.pathname||!a.pathname.endsWith('/'))return
- return a
-}
-function warm(a){
- if(!a||warmed.has(a.href)||navigator.connection?.saveData)return
- const link=document.createElement('link')
- link.rel='prefetch';link.as='document';link.href=a.href
- document.head.append(link)
- warmed.add(a.href)
-}
-for(const name of ['pointerdown','focusin'])document.addEventListener(name,e=>warm(destination(e)))
-let leaving=false
-function openShutter(){
- root.classList.remove('outgoing')
- leaving=false
- if(paused)return
- root.classList.add('incoming')
- setTimeout(()=>root.classList.remove('incoming'),610)
-}
-document.addEventListener('click',e=>{
- const a=destination(e)
- if(!a||paused||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
- e.preventDefault()
- if(leaving)return
- leaving=true
- warm(a)
- root.classList.remove('incoming')
- root.classList.add('outgoing')
- setTimeout(()=>location.assign(a.href),360)
- setTimeout(()=>{if(leaving)openShutter()},6000)
-})
-addEventListener('pageshow',e=>{if(e.persisted)openShutter()})
-openShutter()
 
 if(document.body.classList.contains('home')){
  $('.logo').addEventListener('click',e=>{
@@ -98,5 +60,18 @@ if(document.body.classList.contains('home')){
    e.preventDefault()
    history.replaceState(null,'',location.pathname+location.search)
    scrollTo({top:0,behavior:paused||scrollY>innerHeight*2?'instant':'smooth'})
- })
+ },{signal})
+}
+
+ const btn=$('.thermal')
+ btn.hidden=!!$('.model')
+ function sync(){
+   document.documentElement.classList.toggle('still',paused)
+   btn.textContent=paused?'Play motion':'Pause motion'
+ }
+ btn.onclick=()=>{paused=!paused;sync()}
+ reduced.addEventListener('change',e=>{paused=e.matches;sync()},{signal})
+ sync()
+ window.gallery=$('.model')?mountField(signal):null
+ if($('.sculpt'))mountSculpt(signal)
 }
