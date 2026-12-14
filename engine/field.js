@@ -84,8 +84,9 @@ void main(){
  col+=spread*(.24*steel+.7*tint);
  gl_FragColor=vec4(col*.91,1.);
 }`
+const compact=matchMedia('(pointer:coarse), (max-width:760px)').matches
 function gpu(canvas){
- const gl=canvas.getContext('webgl',{alpha:true,antialias:true,preserveDrawingBuffer:false})
+ const gl=canvas.getContext('webgl',{alpha:true,antialias:!compact,preserveDrawingBuffer:false})
  if(!gl)return
  const program=gl.createProgram()
  for(const [type,code] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]){
@@ -97,7 +98,7 @@ function gpu(canvas){
  gl.linkProgram(program)
  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
  gl.useProgram(program)
- const points=[],indices=[],U=288,V=48
+ const points=[],indices=[],U=compact?152:288,V=compact?28:48
  for(let i=0;i<=U;i++)for(let j=0;j<=V;j++){
    points.push(i/U*Math.PI*2,j/V*Math.PI*2)
    const k=i*(V+1)+j
@@ -129,7 +130,7 @@ const model=$('.model'),canvas=$('.model canvas'),screenEl=$('.screen'),journey=
 const scenes=[...document.querySelectorAll('.name, .copy article')]
 const ticks=[...document.querySelectorAll('.meter i')]
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v))
-let settle=0, active=0, pos=0, velocity=0, lastY=scrollY, lastTime=performance.now(), split=false
+let previous=-1,settle=0, active=0, pos=0, velocity=0, lastY=scrollY, lastTime=performance.now(), split=false
 let targetX=0,targetY=0,drag,inside=true,render,sketch
 const state={phase:+document.body.dataset.scene||-1,t:0,x:0,y:0,spread:0,zoom:1,tint:[1,.25,.16]}
 function setupGPU(){
@@ -139,7 +140,7 @@ setupGPU()
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();render=null;refresh()})
 canvas.addEventListener('webglcontextrestored',()=>{setupGPU();refresh()})
 function resize(){
- const size=Math.min(1250,Math.round(model.clientWidth*Math.min(2,devicePixelRatio)))
+ const size=Math.min(compact?600:1250,Math.round(model.clientWidth*Math.min(compact?1.25:2,devicePixelRatio)))
  canvas.width=canvas.height=size
  sketch?.resizeCanvas(screenEl.clientWidth,screenEl.clientHeight)
  measure()
@@ -162,20 +163,24 @@ function measure(){
    if(index!==active){
      const back=index<active
      active=index
+     window.dispatchEvent(new CustomEvent("chapter",{detail:index}))
      color(scenes[index].dataset.color||'ff4027')
      screenEl.classList.toggle('chapter',index>0)
      $('.console output').value='0'+index+' / 06'
      if(!paused&&window.gsap)gsap.fromTo(Array.from(scenes[index].children),{y:back?-34:34,opacity:0},{y:0,opacity:1,duration:.52,stagger:.045,overwrite:true,ease:'power3.out'})
    }
+   if(!dy||index!==previous){
+   previous=index
    scenes.forEach((node,i)=>{
      node.inert=i!==active
      node.style.visibility=i===active?'visible':'hidden'
      node.style.opacity=1
    })
+   }
    ticks.forEach((node,i)=>{
      const d=Math.abs(i-pos*7)
      node.classList.toggle('lit',d<1)
-     if(!paused)node.style.transform='scaleY('+(1+2.5*Math.exp(-d*d/4))+')'
+     if(!paused && (d<6||node.style.transform!==''))node.style.transform=d>5?'':'scaleY('+(1+2.5*Math.exp(-d*d/4))+')'
    })
    $('.console .down').href=active===6?'#work':'#chapter-'+(active+1)
  }
@@ -260,7 +265,7 @@ function space(p){
    p.createCanvas(screenEl.clientWidth,screenEl.clientHeight)
    p.frameRate(innerWidth<800?30:45)
    p.randomSeed(42)
-   for(let i=0;i<580;i++)stars.push([p.random(6.283),p.random(),p.random(),p.random()])
+   for(let i=0;i<(compact?180:580);i++)stars.push([p.random(6.283),p.random(),p.random(),p.random()])
    sketch=p
    $('.tools').hidden=false
    running()
@@ -302,7 +307,7 @@ function space(p){
      ctx.save()
      ctx.translate((p.width/2-cx)*portal,(p.height/2-cy)*portal)
      const words=['int main()', '→ LLVM IR', '01001101', 'H(X)', 'x ≠ 1', '∫ f(x) dx', 'SELECT *', 'fn main()', 'let x', 'const', 'async', 'await']
-     for(let i=0;i<68;i++){
+     for(let i=0;i<(compact?24:68);i++){
        const [a,z,b]=stars[i]
        const depth=(z+pos*1.1+state.t*.08)%1
        const rr=depth*depth*Math.max(p.width,p.height)*.85
@@ -337,7 +342,7 @@ function space(p){
      // Draw the curve as a spatial ribbon of hundreds of cross-sections.
      ctx.rotate(.4+s.t*.23+s.x*.55)
      const r=size*.24*s.zoom
-     for(let j=0;j<440;j++){
+     for(let j=0;j<440;j+=compact?2:1){
        const u=j*Math.PI/220,v=u*(3+Math.round(s.phase))+.5*Math.sin(s.t)
        const radius=r*(1+.45*Math.cos(v)),z=Math.sin(v+s.y)
        const x=radius*Math.cos(2*u),y=radius*Math.sin(2*u)
@@ -357,11 +362,27 @@ function start(){
      resizeCanvas(w,h){this.drawingContext.canvas.width=this.width=w;this.drawingContext.canvas.height=this.height=h},
      clear(){this.drawingContext.clearRect(0,0,this.width,this.height)},
      isLooping(){return !!this.timer},redraw(){this.draw()},deltaTime:33,
-     noLoop(){clearInterval(this.timer);this.timer=null},
-     loop(){if(!this.timer)this.timer=setInterval(()=>this.draw(),33)}
+     noLoop(){cancelAnimationFrame(this.timer);this.timer=null},
+     loop(){
+       if(this.timer)return
+       let last=performance.now()
+       const step=now=>{
+         this.timer=requestAnimationFrame(step)
+         if(now-last<30)return
+         this.deltaTime=now-last
+         last=now
+         this.draw()
+       }
+       this.timer=requestAnimationFrame(step)
+     }
    }
    space(p);p.setup();p.draw()
  }
 }
-if(document.readyState==='complete')start()
-else addEventListener('load',start,{once:true})
+if(compact)start()
+else {
+ const lib=document.createElement('script')
+ lib.src='/v/p5.min.js'
+ lib.onload=lib.onerror=start
+ document.head.append(lib)
+}

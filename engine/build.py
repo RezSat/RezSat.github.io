@@ -24,10 +24,10 @@ projects=[
  'RezSat Tools brings document generators and developer utilities together on one website. The résumé builder is one of the tools.',
  'The résumé builder takes structured information about education, work and projects and formats it into a document. Each utility has its own workflow, so visitors can open the tool they need directly from the collection.',
  [('Launch tools','https://tools.rezsat.me')],'Résumé builder','01   Contact details\n02   Work experience\n03   Projects\n04   Education'),
-('saturday','Saturday','Client work','Inventory, payments and internal software for retail businesses.','Engineering lead','ffad3e',
- 'I co-founded Saturday and lead engineering. My work includes stock management and loyalty features for Flower Park, inventory and checkout for Trinity Sports, and a private decision-support system for Pablos.',
- 'For Trinity Sports I worked on the connection between product availability, the checkout flow and payment processing. For Flower Park the work covers both the shop’s inventory and the customer’s loyalty history.',
- [('Flower Park','https://flowerprk.com'),('Trinity Sports','https://trinitysports.lk'),('Pablos','https://lovepablos.com')],'Delivered systems','Flower Park      Stock & loyalty\nTrinity Sports   Checkout & payments\nPablos           Decision support')]
+('saturday','Saturday','Studio','I co-founded Saturday and lead engineering at the studio.','Co-founder / Engineering lead','ffad3e',
+ 'Saturday is my main venture. We design and build websites, online shops and internal software for businesses.',
+ 'I lead development from the first prototype through launch. My work includes storefronts, inventory systems, payment integrations and the tools teams use to manage orders.',
+ [('bysaturday.studio','https://bysaturday.studio')],'Studio','')]
 articles=[('Turning an EXE into music','i-turned-an-exe-into-music-and-it-actually-tells-you-something-27e3d1e86fe5'),('CPython’s object model and reference counting','cpython-object-model-and-reference-counting-trying-to-make-sense-of-pyobject-and-pytypeobject-a595a979587b'),('How Python swaps variables','swapping-variables-in-python-behind-the-scenes-of-a-b-b-c-cd6245198df7')]
 def links(items):
  return '<div class="links">'+''.join(f'<a href="{url}">{name} ↗</a>' for name,url in items)+'</div>'
@@ -35,8 +35,8 @@ def write(path,title,desc,body,scene=None):
  file=Path(path.lstrip('/'))/'index.html'
  file.parent.mkdir(exist_ok=True,parents=True)
  active='work' if path.startswith('/work') else path.strip('/')
- nav=''.join(f'<a href="/{name}/" '+('aria-current="page"' if name==active else '')+'>'+name.capitalize()+'</a>' for name in ['work','about','writing'])
- scripts=''.join(f'<script defer src="/{s}.js"></script>' for s in ['v/gsap.min','v/anime.min','engine/site']+(['engine/field','v/p5.min'] if scene!=None else []))
+ nav=''.join(f'<a href="/{name}/" '+('aria-current="page"' if name==active else '')+'>'+name.capitalize()+'</a>' for name in ['work','about','writing'])+ '<a href="/work/saturday/">Studio</a>'
+ scripts=''.join(f'<script defer src="/{s}.js"></script>' for s in ['v/gsap.min','v/anime.min','engine/site','engine/score']+(['engine/field'] if scene!=None else []))
  file.write_text(f'''<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -46,11 +46,14 @@ def write(path,title,desc,body,scene=None):
 <link rel="stylesheet" href="/engine/site.css">{scripts}</head>
 <body id="entry" data-scene="{scene if scene!=None else ''}" class="{'home' if path=='/' else 'inside'}">
 <a class="skip" href="#main">Skip navigation</a>
-<header><a class="logo" href="/" aria-label="Yehan Wasura home"><img alt="" src="/engine/yw.svg">RezSat</a>
+<div class="shutter" aria-hidden="true">{'<i></i>'*7}</div>
+<header><a class="logo" href="/" aria-label="Home"><img alt="" src="/engine/yw.svg"><span>Home</span></a>
 <nav>{nav}</nav><a class="contact" href="#connect">Contact ↗</a></header>
 <main id="main">{body}</main>
-<footer id="connect"><small>Get in touch</small><a class="mail" href="mailto:wasurayehan@gmail.com">wasurayehan@gmail.com ↗</a>
-{links([('GitHub','https://github.com/RezSat'),('LinkedIn','https://www.linkedin.com/in/yehanwasura'),('Résumé','/resume/'),('OpenProcessing','https://openprocessing.org/@rezsat'),('Archive','/archive/')])}</footer></body></html>''')
+<footer id="connect"><img loading="lazy" decoding="async" src="/engine/lily.webp" width="1120" height="1400" alt=""><div class="reach"><small>Contact &nbsp; / &nbsp; Sri Lanka</small><h2>Get in<br>touch<em>.</em></h2><a class="mail" href="mailto:wasurayehan@gmail.com">wasurayehan@gmail.com ↗</a>
+{links([('GitHub','https://github.com/RezSat'),('LinkedIn','https://www.linkedin.com/in/yehanwasura'),('Résumé','/resume/'),('OpenProcessing','https://openprocessing.org/@rezsat'),('Archive','/archive/')])}</div></footer></body></html>''')
+def wave():
+ return '<button class="sound" aria-label="Play music" aria-pressed="false" hidden><span class="meter" aria-hidden="true">'+('<i></i>'*43)+'</span><span class="caption">Sound off</span></button>'
 def field():
  return '''<div class="space" aria-hidden="true"></div>
  <div class="model"><canvas aria-hidden="true"></canvas></div>
@@ -67,7 +70,7 @@ write('/','RezSat','Yehan Wasura, software engineer in Sri Lanka. Compilers, com
 <div class="intro"><a class="pill" href="#work">Explore work <span>↓</span></a><a href="/about/">About me ↗</a></div></div>
 {chapters}</div>
 <div class="console"><a class="down" href="#work"><span>↓</span> Scroll to explore</a>
-<div class="meter" aria-hidden="true">{'<i></i>'*43}</div>
+{wave()}
 <div class="steps"><output>00 / 06</output><button id="prev" aria-label="Previous scene">←</button><button id="next" aria-label="Next scene">→</button></div></div>
 </section></div>
 <section class="index" id="work"><small>Project index / 06</small>{rows}</section>
@@ -81,11 +84,13 @@ for i,p in enumerate(projects):
   demo+='<button id="language" hidden>Show English syntax</button>'
  if i==2:
   demo+='<label hidden id="try">Test x = <output>1</output><input type="range" min="-5" max="5" value="1" aria-label="Value of x"><strong>Undefined at x = 1</strong></label>'
+ if slug=='saturday':
+  demo='<div class="studio-mark">Saturday<em>.</em></div><a class="studio-link" href="https://bysaturday.studio">bysaturday.studio ↗</a>'
  write('/work/'+slug+'/',name,desc,f'''<section class="screen detail" style="--c:#{color}">{field()}
  <div class="copy"><small>0{i+1} / 06 &nbsp; — &nbsp; {cat}</small><h1>{name}</h1><p>{desc}</p>{links(urls)}</div>
- <a href="#details" class="down"><span>↓</span> Project details</a></section>
+ <div class="console">{wave()}<a href="#details" class="readmore">Details ↓</a></div></section>
  <section class="story" id="details"><div><small>{tech}</small><h2>{name}</h2><p>{summary}</p><p>{method}</p></div><aside><small>{label}</small>{demo}</aside></section>
  <a class="row onward" href="/work/{nxt[0]}/"><small>Next project</small><strong>{nxt[1]}</strong><b>→</b></a>''',i)
-write('/about/','About','Yehan Wasura, software engineer and co-founder of Saturday.',f'''<section class="index bio"><h1>About<em>.</em></h1><h2>Yehan Wasura</h2><p>I’m a software engineer based in Sri Lanka. I co-founded Saturday, where I lead engineering for retail websites and internal business software.</p><p>I study data science at Sabaragamuwa University of Sri Lanka. My independent projects include a compiler for Sinhala and English, a computer algebra system in Rust and a tool that converts binary files into audio.</p>{links([('Résumé','/resume/'),('Saturday','/work/saturday/'),('Creative coding','/art/'),('Data science','https://github.com/RezSat/Data_Science__Machine_Learning-Projects')])}</section>''')
+write('/about/','About','Yehan Wasura, software engineer and co-founder of Saturday.',f'''<section class="bio"><div class="portrait"><img src="/engine/bust.webp" alt="" fetchpriority="high" width="1120" height="1400"></div><div><small>About &nbsp; / &nbsp; Sri Lanka</small><h1>Yehan<br>Wasura<em>.</em></h1><p>I’m a software engineer and co-founder of several startups. My main focus is <a href="/work/saturday/">Saturday</a>, where I lead engineering.</p><p>I study data science at Sabaragamuwa University of Sri Lanka. My independent projects include a compiler for Sinhala and English, a computer algebra system in Rust and a tool that converts binary files into audio.</p>{links([('Résumé','/resume/'),('Saturday','/work/saturday/'),('Creative coding','/art/'),('Data science','https://github.com/RezSat/Data_Science__Machine_Learning-Projects')])}</div></section>''')
 write('/writing/','Writing','Articles about Python internals and binary analysis.', '<section class="index"><h1>Writing<em>.</em></h1>'+''.join(f'<a class="row article" href="https://medium.com/codetodeploy/{slug}"><small>0{i+1}</small><strong>{name}</strong><b>↗</b></a>' for i,(name,slug) in enumerate(articles))+'</section>')
 Path('sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>https://rezsat.me/'+path+'</loc></url>' for path in ['', 'about/','writing/','work/','art/','archive/','engineering/','resume/','lab/']+['work/'+p[0]+'/' for p in projects])+'</urlset>')

@@ -52,3 +52,62 @@ if('IntersectionObserver' in window && window.gsap){
  })
  document.querySelectorAll('.story>*,footer .mail,.home .row').forEach(node=>observer.observe(node))
 }
+
+// Start warming the next document before the metal slats close.
+const root=document.documentElement
+const warmed=new Set()
+function destination(e){
+ const a=e.target.closest('a[href]')
+ if(!a||a.target||a.download||a.origin!==location.origin||a.pathname===location.pathname||!a.pathname.endsWith('/'))return
+ return a
+}
+function warm(a){
+ if(!a||warmed.has(a.href)||navigator.connection?.saveData)return
+ const link=document.createElement('link')
+ link.rel='prefetch';link.as='document';link.href=a.href
+ document.head.append(link)
+ warmed.add(a.href)
+}
+for(const name of ['pointerdown','focusin'])document.addEventListener(name,e=>warm(destination(e)))
+let leaving=false
+function openShutter(){
+ root.classList.remove('outgoing')
+ leaving=false
+ if(paused)return
+ root.classList.add('incoming')
+ setTimeout(()=>root.classList.remove('incoming'),610)
+}
+document.addEventListener('click',e=>{
+ const a=destination(e)
+ if(!a||paused||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+ e.preventDefault()
+ if(leaving)return
+ leaving=true
+ warm(a)
+ root.classList.remove('incoming')
+ root.classList.add('outgoing')
+ setTimeout(()=>location.assign(a.href),360)
+ setTimeout(()=>{if(leaving)openShutter()},6000)
+})
+addEventListener('pageshow',e=>{if(e.persisted)openShutter()})
+openShutter()
+
+if(document.body.classList.contains('home')){
+ $('.logo').addEventListener('click',e=>{
+   if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+   e.preventDefault()
+   history.replaceState(null,'',location.pathname+location.search)
+   scrollTo({top:0,behavior:paused||scrollY>innerHeight*2?'instant':'smooth'})
+ })
+}
+if(!paused && 'IntersectionObserver' in window){
+ const revealPlate=new IntersectionObserver(entries=>{
+   for(const entry of entries)if(entry.isIntersecting){
+     revealPlate.unobserve(entry.target)
+     if(!paused)entry.target.animate([
+       {clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)'}
+     ],{duration:880,easing:'cubic-bezier(.17,.74,.16,1)'})
+   }
+ })
+ document.querySelectorAll('footer img, .portrait').forEach(el=>revealPlate.observe(el))
+}
