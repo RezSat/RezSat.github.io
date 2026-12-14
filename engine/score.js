@@ -26,6 +26,26 @@
    echo.connect(damping).connect(feedback)
    feedback.connect(master)
    feedback.connect(echo)
+   // Filtered noise follows the flow's aggregate impact energy and outlet.
+   const hiss=ctx.createBufferSource(),buffer=ctx.createBuffer(1,ctx.sampleRate*4,ctx.sampleRate)
+   const samples=buffer.getChannelData(0)
+   for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1
+   hiss.buffer=buffer
+   hiss.loop=true
+   const rumble=ctx.createBiquadFilter(),wash=ctx.createGain()
+   const pan=ctx.createStereoPanner()
+   rumble.type='lowpass'
+   rumble.frequency.value=360
+   wash.gain.value=0
+   hiss.connect(rumble).connect(wash).connect(pan).connect(master)
+   hiss.start()
+   window.flowAudio=(energy,outlet,still)=>{
+     if(!enabled)return
+     const t=ctx.currentTime
+     rumble.frequency.setTargetAtTime(380+energy*940,t,.14)
+     wash.gain.setTargetAtTime(still?0:.105+.085*energy,t,.13)
+     pan.pan.setTargetAtTime(-.48+.93*outlet,t,.3)
+   }
  }
  function tone(frequency,at,attack,tail,level){
    const osc=ctx.createOscillator(),env=ctx.createGain()

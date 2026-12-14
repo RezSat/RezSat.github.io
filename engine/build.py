@@ -36,7 +36,7 @@ def write(path,title,desc,body,scene=None):
  file.parent.mkdir(exist_ok=True,parents=True)
  active='work' if path.startswith('/work') else path.strip('/')
  nav=''.join(f'<a href="/{name}/" '+('aria-current="page"' if name==active else '')+'>'+name.capitalize()+'</a>' for name in ['work','about','writing'])+ '<a href="/work/saturday/">Studio</a>'
- scripts=''.join(f'<script defer src="/{s}.js"></script>' for s in ['v/gsap.min','v/anime.min','engine/site','engine/score']+(['engine/field'] if scene!=None else []))
+ scripts=''.join(f'<script defer src="/{s}.js"></script>' for s in ['v/gsap.min','v/anime.min','engine/site','engine/score','engine/mercury']+(['engine/field'] if scene!=None else []))
  file.write_text(f'''<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -50,7 +50,7 @@ def write(path,title,desc,body,scene=None):
 <header><a class="logo" href="/" aria-label="Home"><img alt="" src="/engine/yw.svg"><span>Home</span></a>
 <nav>{nav}</nav><a class="contact" href="#connect">Contact ↗</a></header>
 <main id="main">{body}</main>
-<footer id="connect"><img loading="lazy" decoding="async" src="/engine/lily.webp" width="1120" height="1400" alt=""><div class="reach"><small>Contact &nbsp; / &nbsp; Sri Lanka</small><h2>Get in<br>touch<em>.</em></h2><a class="mail" href="mailto:wasurayehan@gmail.com">wasurayehan@gmail.com ↗</a>
+<footer id="connect">{wave() if scene is None else ''}<img loading="lazy" decoding="async" src="/engine/lily.webp" width="1120" height="1400" alt=""><div class="reach"><small>Contact &nbsp; / &nbsp; Sri Lanka</small><h2>Get in<br>touch<em>.</em></h2><a class="mail" href="mailto:wasurayehan@gmail.com">wasurayehan@gmail.com ↗</a>
 {links([('GitHub','https://github.com/RezSat'),('LinkedIn','https://www.linkedin.com/in/yehanwasura'),('Résumé','/resume/'),('OpenProcessing','https://openprocessing.org/@rezsat'),('Archive','/archive/')])}</div></footer></body></html>''')
 def wave():
  return '<button class="sound" aria-label="Play music" aria-pressed="false" hidden><span class="meter" aria-hidden="true">'+('<i></i>'*43)+'</span><span class="caption">Sound off</span></button>'
