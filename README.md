@@ -1,6 +1,6 @@
 # Yehan Wasura / RezSat
 
-Static portfolio for rezsat.me. The homepage scrolls through six projects. The Work index provides direct links to each project. The prior archive, byte lab, creative coding gallery and résumé remain accessible.
+Static portfolio for rezsat.me. The homepage scrolls through six projects. The Work index provides direct links to each project. Old Archive and Byte Lab URLs lead to Work and Executable Animator.
 
 ## Edit and test
 
@@ -20,4 +20,4 @@ Touch devices use a smaller mesh and a requestAnimationFrame canvas loop capped 
 
 ## Background and interactive artwork
 
-A seamless pair of procedural textures flows down the left edge behind the content. Internal routes load during a full-screen lava cascade that dissipates over the new scene. About projects and lights the MediaPipe canonical face mesh (see engine/geometry-license.txt). Contact draws animated, curled petal filaments. Both react to pointer input and respect reduced motion.
+A seamless pair of procedural textures flows down the left edge behind the content. Internal routes load during a full-screen lava cascade that dissipates over the new scene. About projects and lights the MediaPipe canonical face mesh (see engine/geometry-license.txt). Contact animates a folded metal plane with CSS transforms. Both respect reduced motion.

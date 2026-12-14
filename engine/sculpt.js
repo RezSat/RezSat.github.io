@@ -1,9 +1,7 @@
-// Two live studies. All coordinates are projected from model space each frame.
 async function mountSculpt(signal){
  const canvas=document.querySelector('.sculpt')
  const ctx=canvas.getContext('2d')
- const portrait=canvas.dataset.form==='portrait'
- const mesh=portrait?await fetch('/engine/geometry.json').then(r=>r.json()):null
+ const mesh=await fetch('/engine/geometry.json').then(r=>r.json())
  if(signal.aborted)return
  const {sin,cos,PI,pow,abs}=Math
  let x=0,y=0,tx=0,ty=0,pulse=0,t=0
@@ -59,59 +57,6 @@ async function mountSculpt(signal){
      }
    }
  }
- function bloom(){
-   const turn=.22*sin(t*.56)+x*.78+.14
-   const open=.84+.13*sin(t*1.36)+pulse*.42
-   const tilt=.42+y*.48+.14*cos(t*.74)
-   const project=(a,b,z)=>[a,b*cos(tilt)-z*sin(tilt)]
-   const petals=[]
-   for(let i=0;i<9;i++){
-     const angle=i*2.4+turn
-     const len=(i<6?195:133)*(1+.09*sin(i*72))
-     const curl=.42*sin(i+t*.8)
-     function point(u,v){
-       const fan=sin(PI*u)**.72
-       const along=len*(u*open+.13*sin(PI*u))
-       const across=len*.32*fan*v
-       const depth=len*(.48*sin(u*PI*.96)+.16*u+.18*fan*v*v+curl*u*v+.08*sin(t+i+u*6)*u)
-       const a=angle+u*.27+.16*sin(t*.55+i)
-       return project(cos(a)*along-sin(a)*across,sin(a)*along+cos(a)*across,depth)
-     }
-     petals.push({angle,point,i})
-   }
-   ctx.globalCompositeOperation='lighter'
-   for(const {point,i} of petals){
-     const tip=point(1,0)
-     const gradient=ctx.createLinearGradient(0,0,...tip)
-     gradient.addColorStop(0,'#ff792b93');gradient.addColorStop(.38,'#ff4d0f58')
-     gradient.addColorStop(.78,'#ff942375');gradient.addColorStop(1,'#fa28664a')
-     for(let k=-44;k<=44;k++){
-       ctx.beginPath()
-       for(let j=0;j<=38;j++){
-         const p=point(j/38,k/44)
-         if(j===0)ctx.moveTo(...p);else ctx.lineTo(...p)
-       }
-       ctx.strokeStyle=abs(k)===44?'#ffee9b':k%19===0?'#728fff89':gradient
-       ctx.lineWidth=k%11===0?1.65:.85;ctx.stroke()
-     }
-     for(let k=0;k<30;k++){
-       const p=point(.55+.45*abs(sin(k*76)),cos(k*82))
-       const f=sin(k*31+i+t*2)
-       ctx.globalAlpha=.18+.5*abs(f)
-       ctx.fillStyle=colors[(k+i)%6]
-       ctx.fillRect(p[0]+f*22,p[1],f*28,1+k%3)
-     }
-     ctx.globalAlpha=1
-   }
-   ctx.globalCompositeOperation='source-over'
-   for(let i=0;i<13;i++){
-     const a=turn+i*2.4
-     const px=cos(a)*(23+i*2),py=sin(a)*27-48-8*sin(t+i)
-     ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(px*.2,py*.85,px,py)
-     ctx.strokeStyle='#fff497';ctx.lineWidth=1.6;ctx.stroke()
-     ctx.beginPath();ctx.ellipse(px,py,3,7,a,0,PI*2);ctx.fillStyle='#210912';ctx.fill()
-   }
- }
  let raf=0,last=0,visible=true
  function draw(now){
    raf=0
@@ -124,7 +69,7 @@ async function mountSculpt(signal){
    ctx.setTransform(size/500,0,0,size/500,size/2,size/2)
    ctx.clearRect(-250,-250,500,500)
    ctx.save()
-   if(portrait)face();else bloom()
+   face()
    ctx.restore()
  }
  function wake(){if(!raf)raf=requestAnimationFrame(draw)}

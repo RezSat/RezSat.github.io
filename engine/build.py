@@ -10,7 +10,7 @@ projects=[
 ('executable-animator','Executable Animator','Sonification','A desktop app that turns binary files into audio and visualisations.','Python / WAV / PNG','89aaff',
  'Executable Animator reads a binary file in small windows. It generates a WAV track and a PNG dashboard from the bytes, without running the file.',
  'A Python worker measures byte frequency, entropy and bit patterns. The desktop interface plays the track alongside an oscilloscope, spectrum bars or a radial visualiser. The browser demo below uses a simpler mapping, one note for each of 32 bytes.',
- [('Source code','https://github.com/RezSat/executable-animator'),('Byte lab','/lab/')],
+ [('Source code','https://github.com/RezSat/executable-animator')],
  'Byte player',''),
 ('mathematishia','Mathematishia','Computer algebra','A symbolic algebra system that keeps track of domain restrictions.','Rust / Python','c3ff55',
  'Mathematishia handles exact arithmetic, polynomial operations and equation solving. The command-line program and Python bindings use the same Rust kernel.',
@@ -49,7 +49,7 @@ def write(path,title,desc,body,scene=None):
 <header><a class="logo" href="/" aria-label="Home"><img alt="" src="/engine/yw.svg"><span>Home</span></a>
 <nav>{nav}</nav><a class="contact" href="/contact/">Contact ↗</a></header>
 <main id="main">{body}</main>
-<footer id="end">{wave() if scene is None else ''}<a href="#entry">Back to top ↑</a><a href="/archive/">Archive ↗</a><button class="thermal" hidden>Pause motion</button></footer></body></html>''')
+<footer id="end">{wave() if scene is None else ''}<a href="#entry">Back to top ↑</a><button class="thermal" hidden>Pause motion</button></footer></body></html>''')
 def wave():
  return '<button class="sound" aria-label="Play music" aria-pressed="false" hidden><span class="meter" aria-hidden="true">'+('<i></i>'*43)+'</span><span class="caption">Sound off</span></button>'
 def field():
@@ -72,7 +72,7 @@ write('/','RezSat','Yehan Wasura, software engineer in Sri Lanka. Compilers, com
 <div class="steps"><output>00 / 06</output><button id="prev" aria-label="Previous scene">←</button><button id="next" aria-label="Next scene">→</button></div></div>
 </section></div>
 <section class="index" id="work"><small>Project index / 06</small>{rows}</section>
-<div id="identity" class="index"><small>More</small>{links([('About','/about/'),('Writing','/writing/'),('Creative coding','/art/'),('Byte lab','/lab/')])}</div>''',0)
+<div id="identity" class="index"><small>More</small>{links([('About','/about/'),('Writing','/writing/'),('Creative coding','/art/')])}</div>''',0)
 write('/work/','Work','Software by Yehan Wasura.',f'<section class="index"><h1>Work<em>.</em></h1>{rows}</section>')
 for i,p in enumerate(projects):
  slug,name,cat,desc,tech,color,summary,method,urls,label,sample=p
@@ -90,6 +90,6 @@ for i,p in enumerate(projects):
  <section class="story" id="details"><div><small>{tech}</small><h2>{name}</h2><p>{summary}</p><p>{method}</p></div><aside><small>{label}</small>{demo}</aside></section>
  <a class="row onward" href="/work/{nxt[0]}/"><small>Next project</small><strong>{nxt[1]}</strong><b>→</b></a>''',i)
 write('/about/','About','Yehan Wasura, software engineer and co-founder of Saturday.',f'''<section class="bio"><canvas class="sculpt" data-form="portrait" aria-hidden="true"></canvas><div><small>About &nbsp; / &nbsp; Sri Lanka</small><h1>Yehan<br>Wasura<em>.</em></h1><p>I’m a software engineer and co-founder of several startups. My main focus is <a href="/work/saturday/">Saturday</a>, where I lead engineering.</p><p>I study data science at Sabaragamuwa University of Sri Lanka. My independent projects include a compiler for Sinhala and English, a computer algebra system in Rust and a tool that converts binary files into audio.</p>{links([('Résumé','/resume/'),('Saturday','/work/saturday/'),('Creative coding','/art/'),('Data science','https://github.com/RezSat/Data_Science__Machine_Learning-Projects')])}</div></section>''')
-write('/contact/','Contact','Contact Yehan Wasura for software projects and collaborations.',f'''<section class="bio correspondence"><canvas class="sculpt" data-form="bloom" aria-hidden="true"></canvas><div><small>Contact &nbsp; / &nbsp; Sri Lanka</small><h1>Get in<br>touch<em>.</em></h1><a class="direct" href="mailto:wasurayehan@gmail.com">wasurayehan@gmail.com ↗</a>{links([('LinkedIn','https://www.linkedin.com/in/yehanwasura'),('GitHub','https://github.com/RezSat'),('Saturday','https://bysaturday.studio')])}</div></section>''')
+write('/contact/','Contact','Contact Yehan Wasura for software projects and collaborations.',f'''<section class="bio correspondence">{Path('engine/flight.svg').read_text()}<div><small>Contact &nbsp; / &nbsp; Sri Lanka</small><h1>Get in<br>touch<em>.</em></h1><a class="direct" href="mailto:wasurayehan@gmail.com">wasurayehan@gmail.com ↗</a>{links([('LinkedIn','https://www.linkedin.com/in/yehanwasura'),('GitHub','https://github.com/RezSat'),('Saturday','https://bysaturday.studio')])}</div></section>''')
 write('/writing/', 'Writing','Articles about Python internals and binary analysis.', '<section class="index"><h1>Writing<em>.</em></h1>'+''.join(f'<a class="row article" href="https://medium.com/codetodeploy/{slug}"><small>0{i+1}</small><strong>{name}</strong><b>↗</b></a>' for i,(name,slug) in enumerate(articles))+'</section>')
-Path('sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>https://rezsat.me/'+path+'</loc></url>' for path in ['', 'about/','contact/','writing/','work/','art/','archive/','engineering/','resume/','lab/']+['work/'+p[0]+'/' for p in projects])+'</urlset>')
+Path('sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>https://rezsat.me/'+path+'</loc></url>' for path in ['', 'about/','contact/','writing/','work/','art/','engineering/','resume/']+['work/'+p[0]+'/' for p in projects])+'</urlset>')

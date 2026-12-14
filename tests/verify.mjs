@@ -12,6 +12,11 @@ const routes=['','work/','about/','contact/','writing/',...['ceylonicus','inman'
 for(const route of routes){
  const html=readFileSync(new URL(route+'index.html',root),'utf8')
  assert.equal((html.match(/<h1\b/g)||[]).length,1,route)
+ assert.doesNotMatch(html,/href="\/(lab|archive)\//)
+ if(route==='contact/'){
+   assert.match(html,/<svg class="flight"/)
+   assert.doesNotMatch(html,/<canvas/)
+ }
  for(const [,url] of html.matchAll(/(?:href|src)="(\/[^"#?]*)/g)){
    assert(existsSync(new URL(url.slice(1)+(url.endsWith('/')?'index.html':''),root)),route+' missing '+url)
  }

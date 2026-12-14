@@ -2,7 +2,7 @@
 // an abort signal so its observers and rendering stop when it is replaced.
 ;(()=>{
  const sound=$('.sound')
- const legacy=/^\/(archive|lab|resume|art|engineering)\/$/
+ const legacy=/^\/(resume|art|engineering)\/$/
  let current=new AbortController(),busy=false,pending=null
  let route=location.pathname
  const cache=new Map()

@@ -10,7 +10,15 @@ const lava=(()=>{
    }
  }
  const sample=(x,y)=>noise[((y&255)<<8)+(x&255)]
- const stops=[[7,7,8,0],[33,9,8,160],[95,15,4,240],[177,27,3,255],[251,59,4,255],[255,126,9,255],[255,196,43,255],[255,237,143,255],[255,255,210,255]]
+ // Interpolate the displacement field so channels bend continuously
+ // across pixel boundaries even on a downscaled transition canvas.
+ function smooth(x,y){
+   const i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j
+   return (1-v)*((1-u)*sample(i,j)+u*sample(i+1,j))+
+     v*((1-u)*sample(i,j+1)+u*sample(i+1,j+1))
+ }
+ // Charcoal crust, cooling red, incandescent fissures and white hot cores.
+ const stops=[[13,11,15,255],[32,23,24,255],[65,23,18,255],[140,29,9,255],[227,46,5,255],[255,89,8,255],[255,155,25,255],[255,211,76,255],[255,249,183,255]]
  for(let i=0;i<256;i++){
    const a=i>>5,f=(i%32)/32
    for(let j=0;j<4;j++)heat[i]|=((1-f)*stops[a][j]+f*stops[a+1][j])<<(8*j)
@@ -29,13 +37,17 @@ const lava=(()=>{
    const pixels=new Uint32Array(img.data.buffer)
    for(let j=0;j<h;j++){
      const v=j*256/h+phase
-     const rim=.293+.087*sample(19,v)+.067*sample(73,3*v)
+     const rim=.29+.083*sample(19,v)+.035*sample(73,3*v)
      for(let i=0;i<w;i++){
        const x=i/w
-       const d=rim-x+.042*sample(i*3,v)
-       const line=sample(i*2+5*sample(i,v),v)+.55*sample(i*5,v*3)
-       const lum=d>0?146+line*97+30*Math.sin(i*.47+sample(i,v)*2)-x*95:56+line*32+d*155
-       pixels[j*w+i]=heat[Math.max(0,Math.min(255,lum|0))]
+       const d=rim-x+.027*sample(i*3,v)
+       const a=i*2.5+6*sample(i,v)
+       const shear=sample(a,v)+.6*sample(a*3,v*3)+.26*sample(i*9,v*9)
+       const core=1-Math.min(1,Math.abs(x-.112)/.19)
+       const lum=99+core*112+shear*80+21*Math.sin(a*.7)-Math.max(0,-d)*850
+       const alpha=d>0?255:Math.round(145*Math.exp(d*7))
+       const color=d>-.025?heat[Math.max(0,Math.min(255,lum|0))]:heat[105]
+       pixels[j*w+i]=(color&0xffffff)|(alpha<<24)
      }
    }
    ctx.putImageData(img,0,0);ctx.putImageData(img,0,h)
@@ -59,16 +71,24 @@ const lava=(()=>{
    const travel=t*94
    for(let i=0;i<w;i++){
      const x=i/w
-     const head=fall*1.6-.51+front[i]+.033*sample(x*174,t*33)
+     const head=fall*1.65-.50+front[i]+.047*sample(x*211,t*29)+.021*sample(x*764,t*71)
      const limit=Math.min(h,Math.ceil(head*h))
+     // Shear the flow into channels. Broad dark plates drift more slowly
+     // than the bright, narrow seams of exposed melt.
+     const lane=smooth(x*90,21)
+     const speed=travel*(.78+.105*lane)
      for(let j=0;j<h;j++){
        const k=j*w+i
        if(j>=limit){out[k]=0;continue}
        const y=j/h,depth=head-y
-       const a=x*240,b=y*151-travel
-       const curl=sample(a,b)
-       const grain=sample(3*a+17*curl,b*1.73)+.48*sample(a*9,b*6)
-       const v=119+curl*94+grain*83+Math.max(0,1-depth*21)*107
+       const a=x*208,b=y*132-speed
+       const curl=smooth(a,b)
+       const u=a+11*curl+2*sample(2*a,b*.8)
+       const grain=sample(u*4,b*2.4)+.48*sample(u*9,b*6)
+       const crust=sample(u,b*.86)+.23*grain
+       const seam=Math.max(0,1-Math.abs(crust+.13)*10)
+       const stream=sample(a*2+5*curl,y*83-travel)
+       const v=107+crust*157+grain*37+seam*72+stream*63+lane*46+Math.max(0,1-depth*17)*80
        const dissolve=1.31-fade*1.75-y*.13+sample(a*.74,y*178+t*52)*.29+grain*.12
        const alpha=clamp(depth*112)*clamp(dissolve*4)
        const color=heat[Math.max(8,Math.min(255,(v+76*clamp(1-dissolve*6))|0))]
@@ -92,12 +112,9 @@ const lava=(()=>{
    const seed=Math.random()*255
    front=Float32Array.from({length:w},(_,i)=>{
      const x=i/w
-     let z=.12+.13*sample(x*200,seed)
-     for(let k=0;k<13;k++){
-       const u=(x-(k+.4+.32*Math.sin(k+seed))/12)*28
-       z+=.32*(.66+.34*Math.sin(k*71+seed))/Math.sqrt(1+u*u*3)
-     }
-     return Math.min(.49,Math.max(0,z-.16))
+     const broad=smooth(x*99,seed)
+     const strand=smooth(x*212,seed+36)
+     return Math.min(.405,Math.max(.02,.21+.29*broad+.13*strand))
    })
    release=0;frame=0;stamp=performance.now()
    sheet.hidden=false

@@ -1,0 +1,32 @@
+<svg class="flight" viewBox="0 0 520 500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="foil" x2=".35" y2="1">
+  <stop stop-color="#696575"/><stop offset=".23" stop-color="#f5f7ff"/><stop offset=".44" stop-color="#aaa7b8"/><stop offset=".58" stop-color="#35313d"/><stop offset=".73" stop-color="#080818"/><stop offset=".86" stop-color="#ff5625"/><stop offset="1" stop-color="#fff2cd"/>
+ </linearGradient>
+ <linearGradient id="wing" x1="0" y1="1" x2=".78" y2=".2">
+  <stop stop-color="#fff"/><stop offset=".2" stop-color="#695963"/><stop offset=".32" stop-color="#150e1c"/><stop offset=".48" stop-color="#5f5b6a"/><stop offset=".64" stop-color="#fff"/><stop offset=".83" stop-color="#aba9bb"/><stop offset="1" stop-color="#fff"/>
+ </linearGradient>
+ <linearGradient id="fold" x1="0" y1="0" x2=".55" y2=".7">
+  <stop stop-color="#100613"/><stop offset=".68" stop-color="#fa3515"/><stop offset=".89" stop-color="#ffab6e"/><stop offset="1" stop-color="#fe3c08"/>
+ </linearGradient>
+ <radialGradient id="sun"><stop stop-color="#ff3a00" stop-opacity=".47"/><stop offset="1" stop-color="#ff3400" stop-opacity="0"/></radialGradient>
+ <path id="flare" d="M0-24Q1-1 17 0Q1 1 0 24Q-1 1-17 0Q-1-1 0-24"/>
+</defs>
+<circle cx="260" cy="250" r="245" fill="url(#sun)"/>
+<g fill="none" stroke="#fe693a">
+ <circle cx="260" cy="250" r="180" stroke-opacity=".38"/>
+ <circle cx="260" cy="250" r="192" stroke-dasharray="1 9" stroke-width="6"/>
+ <ellipse cx="260" cy="250" rx="256" ry="72" transform="rotate(-31 260 250)"/>
+ <path d="M30 413L168 319M95 401L188 335M62 349L149 296" stroke-width="3"/>
+</g>
+<g class="jet" stroke-linejoin="round">
+ <path d="M90 228L444 89 197 281Z" fill="url(#foil)" stroke="#fff"/>
+ <path d="M197 281L444 89 223 367Z" fill="url(#fold)" stroke="#ff704d"/>
+ <path d="M223 367L246 297 311 302Z" fill="#51172a" stroke="#ff5924"/>
+ <path d="M246 297L444 89 376 365Z" fill="url(#wing)" stroke="#fff"/>
+ <path d="M246 297L376 365 370 367Z" fill="#fe541a"/>
+ <path d="M246 297L444 89 253 298Z" fill="#ffebba"/>
+</g>
+<g fill="#ff532a"><use href="#flare" x="98" y="124"/><use href="#flare" x="434" y="337"/><circle cx="145" cy="82" r="4"/></g>
+<g class="glint" fill="#fff6d9"><use href="#flare" x="149" y="147"/><use href="#flare" x="331" y="422"/><use href="#flare" x="445" y="90"/></g>
+</svg>
