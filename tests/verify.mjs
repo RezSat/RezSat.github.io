@@ -8,7 +8,7 @@ for(const path of ["index.html","archive/index.html","lab/index.html","art/index
 }
 for(const id of ["entry","core","systems","compiler","math"])for(const suffix of ["","-p"]){const path=new URL(`chamber-${id}${suffix}.webp`,root);assert(existsSync(path));assert(statSync(path).size<160*1024);const data=readFileSync(path);assert.equal(data.subarray(8,12).toString(),"WEBP")}
 assert.equal(analyze(sample("repeated")).entropy,0);assert.equal(analyze(sample("uniform")).entropy,8);assert.equal(analyze(sample("uniform")).unique,256);assert.equal(analyze(Uint8Array.of(0,255)).entropy,1);assert.equal(hexDump(Uint8Array.of(0,255)),"0000  00 FF");
-const routes=['','work/','about/','writing/',...['ceylonicus','inman','mathematishia','executable-animator','tools','saturday'].map(slug=>'work/'+slug+'/')]
+const routes=['','work/','about/','contact/','writing/',...['ceylonicus','inman','mathematishia','executable-animator','tools','saturday'].map(slug=>'work/'+slug+'/')]
 for(const route of routes){
  const html=readFileSync(new URL(route+'index.html',root),'utf8')
  assert.equal((html.match(/<h1\b/g)||[]).length,1,route)

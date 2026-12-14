@@ -17,3 +17,7 @@ The local vendor files in v/ are p5.js 1.11.11, GSAP 3.13.0, Anime.js 3.2.2 and 
 ## Mobile and sound
 
 Touch devices use a smaller mesh and a requestAnimationFrame canvas loop capped near 30 Hz. Desktop loads p5.js dynamically. The wave button starts an original Web Audio score on demand. Each chapter selects a chord and schedules a bell with slightly detuned overtones. Audio is opt-in per document and suspends in the background. The Studio navigation link opens the Saturday co-founder page.
+
+## Background and interactive artwork
+
+The left edge and footer use runtime-generated turbulence advected down the fall and right across the molten pool. The canvases paint below all page content. About projects and lights the MediaPipe canonical face mesh (see engine/geometry-license.txt). Contact draws animated, curled petal filaments. Both react to pointer input and respect reduced motion.

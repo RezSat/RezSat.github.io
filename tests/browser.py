@@ -65,7 +65,7 @@ with sync_playwright() as pw:
     t.wait_for_function('!render && state.t>.25')
     t.emulate_media(reduced_motion='reduce')
     t.wait_for_function('paused && !sketch.isLooping()')
-    for path in ['about','writing','work/ceylonicus','work/inman','work/executable-animator','work/mathematishia','work/tools','work/saturday']:
+    for path in ['about','contact','writing','work/ceylonicus','work/inman','work/executable-animator','work/mathematishia','work/tools','work/saturday']:
         t.goto(URL+path+'/')
         fits(t)
         if path.endswith('ceylonicus'):

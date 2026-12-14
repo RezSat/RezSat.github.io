@@ -100,14 +100,3 @@ if(document.body.classList.contains('home')){
    scrollTo({top:0,behavior:paused||scrollY>innerHeight*2?'instant':'smooth'})
  })
 }
-if(!paused && 'IntersectionObserver' in window){
- const revealPlate=new IntersectionObserver(entries=>{
-   for(const entry of entries)if(entry.isIntersecting){
-     revealPlate.unobserve(entry.target)
-     if(!paused)entry.target.animate([
-       {clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)'}
-     ],{duration:880,easing:'cubic-bezier(.17,.74,.16,1)'})
-   }
- })
- document.querySelectorAll('footer img, .portrait').forEach(el=>revealPlate.observe(el))
-}
