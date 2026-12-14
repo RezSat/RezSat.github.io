@@ -16,7 +16,30 @@ const prints = [
   ['bloom', $('#art img').alt]
 ]
 let current = 0
-function reset() {
+const mobile = matchMedia('(pointer: coarse), (max-width: 760px)')
+const entrances = new Set()
+function enter(node, frames, duration, delay = 0) {
+  const animation = node.animate(frames, {
+    duration, delay, fill:'backwards', easing:'cubic-bezier(.2,.7,.25,1)'
+  })
+  entrances.add(animation)
+  animation.onfinish = animation.oncancel = () => entrances.delete(animation)
+}
+function introduce() {
+  if (!enabled || !mobile.matches || !visible || document.hidden) return
+  enter($('.orbit'), [{transform:'rotate(-68deg) scale(.72)'}, {transform:'rotate(-7deg)'}], 2400)
+  enter(plate, [
+    {transform:'translateY(9%) rotate(14deg) scale(.65)', opacity:.25},
+    {transform:'translateY(-2%) rotate(-3deg) scale(1.04)', opacity:1, offset:.64},
+    {transform:'none'}
+  ], 1500)
+  enter($('h1'), [{transform:'translateY(26px)',opacity:.25}, {transform:'none',opacity:1}], 720)
+  enter($('.intro'), [{transform:'translateY(16px)',opacity:.25}, {transform:'none',opacity:1}], 650, 160)
+}
+function reset(all = false) {
+  for (const animation of entrances) {
+    if (all || stage.contains(animation.effect.target)) animation.cancel()
+  }
   if (effect) effect.stop()
   loupe.getAnimations().forEach(animation => animation.cancel())
   plate.getAnimations().forEach(animation => animation.cancel())
@@ -27,8 +50,10 @@ function setMotion(value) {
   motion.setAttribute('aria-pressed', enabled)
   motion.querySelector('span').textContent = enabled ? 'on' : 'off'
   document.documentElement.classList.toggle('still', !enabled)
-  if (!enabled) reset()
+  if (!enabled) reset(true)
+  else if (plate.complete && plate.naturalWidth) introduce()
 }
+if (!plate.complete) plate.addEventListener('load', introduce, {once:true})
 setMotion(true)
 motion.onclick = () => setMotion(!enabled)
 reduce.addEventListener('change', () => setMotion(true))
@@ -55,12 +80,24 @@ controls.querySelectorAll('button').forEach((button, index) => {
 })
 
 if ('IntersectionObserver' in window) {
+  const sections = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting || !enabled || !mobile.matches || document.hidden) continue
+      sections.unobserve(entry.target)
+      enter(entry.target, [
+        {opacity:.35, transform:'translateY(24px)'}, {opacity:1, transform:'none'}
+      ], 580)
+    }
+  }, {rootMargin:'0px 0px -6% 0px'})
+  document.querySelectorAll('.rule, .split > *, details, #research > a, .email').forEach(node => sections.observe(node))
   new IntersectionObserver(([entry]) => {
+    const returning = !visible && entry.isIntersecting
     visible = entry.isIntersecting
     if (!visible) reset()
+    else if (returning) introduce()
   }).observe(stage)
 }
-document.addEventListener('visibilitychange', () => { if (document.hidden) reset() })
+document.addEventListener('visibilitychange', () => { if (document.hidden) reset(true) })
 
 // Only allocate a graphics context on deliberate interaction.
 let point
@@ -86,7 +123,11 @@ async function touch(e) {
   const rect = stage.getBoundingClientRect()
   point = [(e.clientX-rect.x)/rect.width, (e.clientY-rect.y)/rect.height]
   if (lean || effect === false) {
-    if (e.type === 'pointerdown') magnify()
+    if (e.type === 'pointerdown') {
+      // Align the magnifier with the untransformed print.
+      plate.getAnimations().forEach(animation => animation.cancel())
+      magnify()
+    }
     return
   }
   if (!effect) {

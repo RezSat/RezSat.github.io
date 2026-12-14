@@ -47,6 +47,25 @@ with sync_playwright() as pw:
         tab.close()
         print('Passed',width,height)
 
+    tab = page(390,844,has_touch=True,is_mobile=True)
+    tab.goto(URL)
+    tab.wait_for_function("document.querySelector('#plate').getAnimations().length > 0")
+    orbit = tab.locator('.orbit')
+    start = orbit.evaluate('el => getComputedStyle(el).transform')
+    tab.wait_for_timeout(180)
+    assert orbit.evaluate('el => getComputedStyle(el).transform') != start
+    tab.locator('#motion').tap()
+    assert tab.evaluate('document.getAnimations().length === 0')
+    tab.locator('#motion').tap()
+    tab.evaluate("document.querySelector('#work').scrollIntoView({behavior:'instant'})")
+    tab.wait_for_function("document.querySelector('#work .rule').getAnimations().length > 0")
+    tab.emulate_media(reduced_motion='reduce')
+    tab.wait_for_function('document.getAnimations().length === 0')
+    tab.reload()
+    assert tab.evaluate('document.getAnimations().length === 0')
+    tab.close()
+    print('Passed touch entrance, pause, scroll reveal and reduced motion')
+
     for allow in [False,True]:
         tab = page(1366,768)
         # Permit the software rasterizer only in this test, or force context denial.
