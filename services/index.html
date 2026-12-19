@@ -54,6 +54,39 @@ html{scroll-behavior:smooth}
 .services-page .story h2{font-size:31px}
 }
 
+/* First Services section: keep every element in normal vertical flow. */
+@media(max-width:760px){
+  .services-page main>.index:first-child{
+    display:flex!important;flex-direction:column!important;
+    align-items:stretch!important;justify-content:flex-start!important;
+    min-height:0!important;height:auto!important;
+    padding:104px 6vw 52px!important;
+    gap:0!important;overflow:visible!important;
+  }
+  .services-page main>.index:first-child>small{
+    position:static!important;display:block!important;
+    margin:0 0 22px!important;line-height:1.5!important;
+  }
+  .services-page main>.index:first-child>h1{
+    position:static!important;display:block!important;
+    margin:0 0 22px!important;padding:0!important;
+    font-size:clamp(52px,16vw,76px)!important;
+    line-height:1.05!important;white-space:normal!important;
+  }
+  .services-page main>.index:first-child>p.copy{
+    position:static!important;display:block!important;
+    transform:none!important;float:none!important;
+    width:100%!important;max-width:100%!important;
+    margin:0 0 28px!important;padding:0!important;
+    font-size:16px!important;line-height:1.7!important;
+  }
+  .services-page main>.index:first-child>a.row{
+    position:static!important;float:none!important;
+    transform:none!important;flex:none!important;
+    margin:0!important;
+  }
+}
+
 /* Services mobile layout: isolate this page from the global editorial grid. */
 @media(max-width:760px){
   .services-page{overflow-x:hidden}
