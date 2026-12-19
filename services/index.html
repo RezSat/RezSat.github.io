@@ -53,6 +53,62 @@ html{scroll-behavior:smooth}
 .services-page .row strong{font-size:16px}
 .services-page .story h2{font-size:31px}
 }
+
+/* Services mobile layout: isolate this page from the global editorial grid. */
+@media(max-width:760px){
+  .services-page{overflow-x:hidden}
+  .services-page main,.services-page .index,.services-page .story,
+  .services-page .conditions,.services-page .story>div,
+  .services-page .story>aside{min-width:0;max-width:100%}
+  .services-page .index{padding-left:6vw;padding-right:6vw}
+  .services-page .index>.copy{max-width:100%!important;font-size:16px!important;line-height:1.65!important;margin:0 0 30px!important}
+  .services-page .index>a.row,
+  .services-page .conditions>a.row{
+    display:grid!important;
+    grid-template-columns:24px minmax(0,1fr) 18px!important;
+    grid-template-rows:auto auto;
+    grid-template-areas:"number title arrow" ". detail arrow";
+    align-items:start;column-gap:10px;row-gap:6px;
+    width:100%;min-width:0;padding:18px 0;
+  }
+  .services-page .index>a.row>small,
+  .services-page .conditions>a.row>small{grid-area:number;min-width:0}
+  .services-page .index>a.row>strong,
+  .services-page .conditions>a.row>strong{
+    grid-area:title;display:block;min-width:0;width:100%;
+    font-size:clamp(16px,5vw,20px)!important;
+    line-height:1.25;letter-spacing:-.045em;
+    white-space:normal;overflow-wrap:anywhere;word-break:normal;
+  }
+  .services-page .index>a.row>span,
+  .services-page .conditions>a.row>span{
+    grid-area:detail;display:block;min-width:0;
+    font-size:12px;line-height:1.4;text-align:left!important;
+    white-space:normal;overflow-wrap:anywhere;
+  }
+  .services-page .index>a.row>b,
+  .services-page .conditions>a.row>b{
+    grid-area:arrow;align-self:center;justify-self:end;
+    font-size:20px;line-height:1;
+  }
+  .services-page .story{
+    display:grid;grid-template-columns:minmax(0,1fr)!important;
+    gap:22px;padding:48px 6vw;
+  }
+  .services-page .story h2{max-width:100%;font-size:clamp(30px,9vw,40px);line-height:1.08;overflow-wrap:break-word}
+  .services-page .story p{max-width:100%;font-size:15px;line-height:1.7;overflow-wrap:break-word}
+  .services-page .story>aside{width:100%;min-width:0;padding:18px;overflow:hidden}
+  .services-page .story pre{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+  .services-page .condition-copy{max-width:100%;min-width:0;font-size:15px;line-height:1.7;overflow-wrap:anywhere;padding:0 0 22px}
+  .services-page .conditions-intro{max-width:100%;font-size:15px;line-height:1.7}
+  .services-page #end{padding-left:6vw;padding-right:6vw}
+}
+@media(max-width:380px){
+  .services-page .index>a.row,
+  .services-page .conditions>a.row{grid-template-columns:20px minmax(0,1fr) 16px!important;column-gap:8px}
+  .services-page .index>a.row>strong,
+  .services-page .conditions>a.row>strong{font-size:16px!important}
+}
 </style>
 <script defer src="/v/gsap.min.js"></script><script defer src="/v/anime.min.js"></script><script defer src="/engine/site.js"></script><script defer src="/engine/score.js"></script><script defer src="/engine/lava.js"></script><script defer src="/engine/field.js"></script><script defer src="/engine/sculpt.js"></script><script defer src="/engine/routes.js"></script>
 </head>
