@@ -1,2 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://rezsat.me/</loc></url><url><loc>https://rezsat.me/about/</loc></url><url><loc>https://rezsat.me/contact/</loc></url><url><loc>https://rezsat.me/writing/</loc></url><url><loc>https://rezsat.me/work/</loc></url><url><loc>https://rezsat.me/art/</loc></url><url><loc>https://rezsat.me/engineering/</loc></url><url><loc>https://rezsat.me/resume/</loc></url><url><loc>https://rezsat.me/work/ceylonicus/</loc></url><url><loc>https://rezsat.me/work/executable-animator/</loc></url><url><loc>https://rezsat.me/work/mathematishia/</loc></url><url><loc>https://rezsat.me/work/inman/</loc></url><url><loc>https://rezsat.me/work/tools/</loc></url><url><loc>https://rezsat.me/work/saturday/</loc></url><url><loc>https://rezsat.me/services/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://rezsat.me/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://rezsat.me/about/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://rezsat.me/contact/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://rezsat.me/writing/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://rezsat.me/work/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://rezsat.me/art/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://rezsat.me/engineering/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://rezsat.me/resume/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://rezsat.me/services/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://rezsat.me/work/ceylonicus/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://rezsat.me/work/executable-animator/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://rezsat.me/work/mathematishia/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://rezsat.me/work/inman/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://rezsat.me/work/tools/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://rezsat.me/work/saturday/</loc><lastmod>2026-12-20</lastmod></url>
+</urlset>
