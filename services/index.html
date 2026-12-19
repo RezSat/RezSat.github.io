@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080809">
+<title>AI Product Rescue & Software Engineering — RezSat</title>
+<meta name="description" content="Engineering rescue for AI-generated web applications. Improve product quality, UX, architecture, reliability and production readiness. Projects start at $5,000.">
+<link rel="canonical" href="https://rezsat.me/services/">
+<link rel="icon" href="/engine/yw.svg">
+<link rel="preload" href="/v/type.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/engine/site.css">
+<style>
+:root{--s-bg:#080809;--s-panel:#111214;--s-line:#343538;--s-text:#eeeae1;--s-muted:#a7a7a1;--s-accent:#ff7842}
+body.services-page{background:var(--s-bg);color:var(--s-text);font-family:Arial,Helvetica,sans-serif}
+.services-page header{position:relative;z-index:2;background:var(--s-bg)}
+.services-page main{width:min(1120px,calc(100% - 48px));margin:auto}
+.services-page a{ text-underline-offset:4px}
+.s-hero{padding:clamp(76px,12vw,150px) 0 76px;border-bottom:1px solid var(--s-line)}
+.s-kicker,.s-label{font:11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--s-accent)}
+.s-hero h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(52px,9vw,112px);line-height:.91;letter-spacing:-.065em;max-width:950px;margin:24px 0}
+.s-hero h1 em{color:var(--s-accent);font-weight:400}
+.s-lead{font-size:clamp(18px,2vw,23px);line-height:1.55;color:#c5c4bd;max-width:690px}
+.s-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:34px}
+.s-button{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 19px;background:var(--s-accent);color:#17100c!important;text-decoration:none;font-weight:700}
+.s-button:hover{background:#ff986e}
+.s-secondary{color:var(--s-text);padding:12px 0}
+.s-proofline{display:flex;gap:22px;flex-wrap:wrap;margin-top:48px;color:var(--s-muted);font:11px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em}
+.s-section{padding:76px 0;border-bottom:1px solid var(--s-line)}
+.s-heading{display:grid;grid-template-columns:.8fr 1.2fr;gap:35px;align-items:start;margin-bottom:34px}
+.s-heading h2{font:400 clamp(38px,5.6vw,66px)/.98 Georgia,serif;letter-spacing:-.055em;margin:10px 0}
+.s-heading p{color:var(--s-muted);font-size:17px;line-height:1.65;max-width:570px}
+.s-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.s-card{background:var(--s-panel);border:1px solid var(--s-line);padding:25px;min-width:0}
+.s-card .s-label{color:#c4c2b8}
+.s-card h3{font-size:23px;line-height:1.15;letter-spacing:-.035em;margin:18px 0 10px}
+.s-card p,.s-card li{color:var(--s-muted);font-size:14px;line-height:1.65}
+.s-card ul{padding-left:18px;margin:15px 0 0}
+.s-price{font:clamp(25px,3vw,36px)/1.1 Georgia,serif;margin-top:20px;color:var(--s-text)}
+.s-price small{font:11px ui-monospace,monospace;color:var(--s-muted);letter-spacing:.06em}
+.s-wide{grid-column:1/-1}
+.s-steps{counter-reset:step;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.s-step{border-top:1px solid var(--s-accent);padding:20px 8px 0 0}
+.s-step b{font:11px ui-monospace,monospace;color:var(--s-accent)}
+.s-step h3{font-size:20px;margin:14px 0 8px}
+.s-step p{color:var(--s-muted);font-size:14px;line-height:1.65}
+.s-conditions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.s-condition{padding:20px;border:1px solid var(--s-line)}
+.s-condition h3{font-size:17px;margin-bottom:8px}
+.s-condition p{font-size:14px;line-height:1.65;color:var(--s-muted)}
+.s-final{padding:80px 0 100px}
+.s-final h2{font:400 clamp(42px,7vw,78px)/.95 Georgia,serif;letter-spacing:-.06em;max-width:800px;margin:18px 0}
+.s-final p{color:var(--s-muted);max-width:620px;line-height:1.7}
+.s-note{font-size:12px!important;color:#85857f!important;margin-top:22px}
+.services-page footer{background:transparent;min-height:0;padding:30px 24px;border-top:1px solid var(--s-line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--s-muted);font-size:13px}
+.services-page footer a{color:var(--s-text)}
+@media(max-width:700px){.services-page main{width:calc(100% - 36px)}.s-heading{grid-template-columns:1fr;gap:12px}.s-grid,.s-conditions{grid-template-columns:1fr}.s-wide{grid-column:auto}.s-steps{grid-template-columns:1fr;gap:25px}.s-section{padding:55px 0}.s-hero{padding-top:76px}.s-proofline{gap:12px}.services-page footer{padding:25px 18px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body id="entry" class="inside services-page">
+<a class="skip" href="#main">Skip navigation</a>
+<header>
+<a class="logo" href="/" aria-label="Home"><img alt="" src="/engine/yw.svg"><span>Home</span></a>
+<nav><a href="/work/">Work</a><a href="/services/" aria-current="page">Services</a><a href="/about/">About</a><a href="/writing/">Writing</a></nav>
+<a class="contact" href="/contact/">Contact ↗</a>
+</header>
+<main id="main">
+<section class="s-hero">
+<p class="s-kicker">RezSat / Engineering services</p>
+<h1>Your AI built the app.<br>We make it <em>ready for reality.</em></h1>
+<p class="s-lead">AI-assisted development can get a product moving quickly. Turning that output into dependable software takes engineering judgement. We help founders improve the web applications they already have, from confusing interfaces to fragile architecture and production risks.</p>
+<div class="s-actions"><a class="s-button" href="mailto:wasurayehan@gmail.com?subject=AI%20Product%20Rescue%20Enquiry&body=Application%20URL%3A%0AWhat%20needs%20improvement%3A%0ATimeline%3A%0ABudget%3A">Request a project review ↗</a><a class="s-secondary" href="#services">Explore services ↓</a></div>
+<div class="s-proofline"><span>Web applications only</span><span>Fixed-scope engagements</span><span>Senior-level engineering attention</span></div>
+</section>
+<section class="s-section" id="services">
+<div class="s-heading"><div><p class="s-kicker">01 / What we fix</p><h2>Beyond the generated first draft.</h2></div><p>We work on existing web products that have outgrown their prototype stage. The focus is not cosmetic polish alone. It is making the product coherent, maintainable and dependable enough for real users.</p></div>
+<div class="s-grid">
+<article class="s-card"><p class="s-label">01 / Product experience</p><h3>Interface & interaction rescue</h3><p>Remove generic visual patterns and confusing interactions. Improve the experience people actually use.</p><ul><li>Visual hierarchy, layout and responsive behaviour</li><li>Navigation, forms, empty states and error states</li><li>Real actions, clear feedback and consistent components</li></ul></article>
+<article class="s-card"><p class="s-label">02 / Engineering</p><h3>Codebase & architecture rescue</h3><p>Make an AI-grown codebase understandable and safer to extend.</p><ul><li>Architecture and dependency review</li><li>Duplicated logic and unnecessary complexity</li><li>API, database and state-flow improvements</li></ul></article>
+<article class="s-card"><p class="s-label">03 / Production</p><h3>Reliability & readiness</h3><p>Address the practical risks between a working demo and a product customers depend on.</p><ul><li>Authentication and authorization review</li><li>Performance bottlenecks and failure handling</li><li>Testing, deployment and operational checks</li></ul></article>
+<article class="s-card"><p class="s-label">04 / Ongoing</p><h3>Product engineering partnership</h3><p>Continue improving the product after the initial rescue, with an agreed monthly scope and priorities.</p><ul><li>Planned improvements and bug resolution</li><li>Quality reviews and regression prevention</li><li>Technical guidance for the next stage</li></ul></article>
+</div>
+</section>
+<section class="s-section">
+<div class="s-heading"><div><p class="s-kicker">02 / Engagements</p><h2>Small client list. Serious work.</h2></div><p>Every project begins with a review of the existing application. The figures below are minimum engagement values, not automatic fixed quotes. Final pricing depends on codebase size, risk, access and the agreed deliverables.</p></div>
+<div class="s-grid">
+<article class="s-card"><p class="s-label">Assessment / Fixed scope</p><h3>Engineering assessment</h3><div class="s-price">From $1,500</div><p>A structured review of one existing web application, followed by a prioritised remediation plan.</p><ul><li>Product and UX review</li><li>Codebase and architecture review</li><li>Risk and production-readiness findings</li><li>Written report and review call</li></ul></article>
+<article class="s-card"><p class="s-label">Implementation / Fixed scope</p><h3>Product rescue</h3><div class="s-price">From $5,000</div><p>Hands-on implementation against a mutually agreed scope and acceptance criteria.</p><ul><li>Prioritised UX and engineering fixes</li><li>Selected refactoring and reliability work</li><li>Testing and deployment support</li><li>Handover notes and walkthrough</li></ul></article>
+<article class="s-card s-wide"><p class="s-label">Ongoing / Monthly engagement</p><h3>Continuous product engineering</h3><div class="s-price">From $3,000 <small>/ MONTH</small></div><p>A reserved monthly engineering engagement for teams that need ongoing product improvements. Capacity, response expectations and deliverables are agreed in writing before each engagement.</p></article>
+</div>
+</section>
+<section class="s-section">
+<div class="s-heading"><div><p class="s-kicker">03 / How it works</p><h2>Clear scope before code.</h2></div><p>No vague promises, surprise invoices or endless redesign loops. We agree what is wrong, what will change and how completion will be evaluated before implementation begins.</p></div>
+<div class="s-steps">
+<div class="s-step"><b>STEP 01</b><h3>Submit the product</h3><p>Share the live URL, a short explanation of the problem, your stack if known, and the outcome you need.</p></div>
+<div class="s-step"><b>STEP 02</b><h3>Review & proposal</h3><p>We check fit, access requirements and scope. You receive a written proposal with deliverables, exclusions, timeline and price.</p></div>
+<div class="s-step"><b>STEP 03</b><h3>Fund & improve</h3><p>Work starts after the agreement and initial payment. Progress is reviewed against the agreed milestones and acceptance criteria.</p></div>
+</div>
+</section>
+<section class="s-section">
+<div class="s-heading"><div><p class="s-kicker">04 / Project conditions</p><h2>Make sure we're a fit.</h2></div><p>These boundaries protect both sides and keep engagements focused. If a request falls outside them, it will be declined or separately scoped before any commitment.</p></div>
+<div class="s-conditions">
+<article class="s-condition"><h3>What we accept</h3><p>Existing web applications, SaaS products, dashboards, internal tools and browser-based platforms. AI-generated code is welcome, but not required.</p></article>
+<article class="s-condition"><h3>What we don't build</h3><p>No native or cross-platform mobile applications. No greenfield idea-to-MVP builds, staffing placements, or unlimited on-demand development.</p></article>
+<article class="s-condition"><h3>Client responsibilities</h3><p>Clients must have authority to provide the code and assets, supply required repository and environment access, maintain backups, and identify relevant third-party services.</p></article>
+<article class="s-condition"><h3>Scope & payment</h3><p>Each engagement requires a signed proposal or service agreement. Work begins after the agreed deposit or first milestone is funded. New requests require a written change in scope and price.</p></article>
+<article class="s-condition"><h3>Security & sensitive systems</h3><p>We do not guarantee that an application is completely secure, bug-free or compliant. Formal penetration testing, legal compliance certification and specialist audits are excluded unless explicitly contracted.</p></article>
+<article class="s-condition"><h3>Third-party costs</h3><p>Hosting, domains, paid APIs, software licences, external specialists and other vendor charges are not included in our fees unless the proposal explicitly says otherwise.</p></article>
+<article class="s-condition"><h3>Acceptance & handover</h3><p>Deliverables are evaluated against the written acceptance criteria. Client review windows, included revisions, warranty period and ownership transfer are defined in the agreement.</p></article>
+<article class="s-condition"><h3>Confidentiality</h3><p>Client code, credentials and business information are treated as confidential. We will not publish project details or use a client's work as a case study without written permission.</p></article>
+</div>
+<p class="s-note">This page describes service boundaries, not a substitute for the project-specific agreement. No engagement is confirmed until scope, schedule, payment terms and responsibilities are accepted in writing.</p>
+</section>
+<section class="s-final">
+<p class="s-kicker">05 / Start a conversation</p>
+<h2>Show us what AI helped you build.</h2>
+<p>Send the application URL, what is not working as it should, and what a successful outcome would look like. If the project is a fit, we'll reply with the next steps.</p>
+<div class="s-actions"><a class="s-button" href="mailto:wasurayehan@gmail.com?subject=AI%20Product%20Rescue%20Enquiry&body=Application%20URL%3A%0AWhat%20needs%20improvement%3A%0ATimeline%3A%0ABudget%3A">Discuss a project ↗</a><a class="s-secondary" href="/work/">Explore selected work</a></div>
+<p class="s-note">RezSat · Independent software engineering · Sri Lanka · Working with international clients.</p>
+</section>
+</main>
+<footer><a href="/">RezSat / Yehan Wasura</a><span>Engineering services · <a href="/contact/">Contact</a></span><a href="#entry">Back to top ↑</a></footer>
+</body>
+</html>
