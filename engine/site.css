@@ -282,3 +282,23 @@ footer .links{max-width:100%}
 .still :is(.jet,.glint){animation-play-state:paused}
 @keyframes fly{50%{transform:translate(6px,-12px) rotate(3deg)}}
 @keyframes shine{50%{opacity:.16}}
+
+
+/* Compact navigation and readable small-screen layouts. */
+@media(max-width:760px){
+ header{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;padding:0 4vw}
+ .logo{justify-content:center}
+ nav{position:static;left:auto;transform:none;min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;white-space:nowrap;gap:16px;padding:8px 2px}
+ nav::-webkit-scrollbar{display:none}
+ nav a{flex:0 0 auto;font-size:12px}
+ .contact{white-space:nowrap;font-size:12px;padding:7px 9px}
+}
+@media(max-width:380px){
+ header{grid-template-columns:30px minmax(0,1fr) auto;gap:7px;padding:0 3vw}
+ .logo img{width:30px}
+ nav{gap:12px}
+ nav a{font-size:11px}
+ .contact{font-size:11px;padding:6px 7px}
+}
+.page-intro{max-width:62ch;color:#c4c3c7;font-size:clamp(17px,1.6vw,22px);line-height:1.65;margin:0 0 42px}
+@media(max-width:760px){.page-intro{font-size:16px;line-height:1.7;margin-bottom:30px}}
