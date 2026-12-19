@@ -11,22 +11,60 @@
 <link rel="icon" href="/engine/yw.svg"><link rel="preload" href="/v/type.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/engine/site.css">
 <style>
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.services-page .index{min-height:0}
+.services-page .index h1{margin-bottom:28px}
+.services-page .index>.copy{max-width:760px;font-size:clamp(18px,2vw,25px);line-height:1.65;color:#c4c3c7;margin:0 0 42px}
+.services-page .story{scroll-margin-top:100px;align-items:start}
+.services-page .story h2{max-width:15ch;line-height:1.04}
+.services-page .story aside{min-width:0}
+.services-page .story pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:clamp(12px,1vw,15px);line-height:1.8}
+.services-page .conditions-intro{max-width:62ch;color:#c4c3c7;font-size:clamp(17px,1.5vw,21px);line-height:1.65;margin:0 0 36px}
+.services-page .condition-copy{max-width:68ch;color:#c4c3c7;font-size:16px;line-height:1.7;padding:0 0 26px;scroll-margin-top:100px}
+.services-page .conditions .row{scroll-margin-top:100px}
+.services-page .conditions .row strong{font-size:clamp(18px,2.4vw,30px)}
+.services-page .conditions .row span{text-align:right}
+@media(max-width:760px){
+.services-page .index,.services-page .story{padding:58px var(--pad)}
+.services-page .index{padding-top:104px}
+.services-page .index h1{font-size:clamp(52px,16vw,76px);margin-bottom:26px}
+.services-page .index>.copy{font-size:17px;line-height:1.65;margin-bottom:30px}
+.services-page .row{grid-template-columns:24px minmax(0,1fr) 20px;gap:8px 10px;padding:18px 0}
+.services-page .row small{grid-column:1;grid-row:1;font-size:11px}
+.services-page .row strong{grid-column:2;grid-row:1;font-size:clamp(17px,5vw,21px);line-height:1.25;overflow-wrap:anywhere}
+.services-page .row span{grid-column:2;grid-row:2;text-align:left;font-size:12px}
+.services-page .row b{grid-column:3;grid-row:1/span 2;align-self:center;font-size:20px}
+.services-page .story{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:48px;padding-bottom:48px}
+.services-page .story h2{font-size:clamp(32px,9vw,43px);line-height:1.08;margin-top:12px;overflow-wrap:anywhere}
+.services-page .story p{font-size:16px;line-height:1.7;max-width:unset;margin:1em 0}
+.services-page .story aside{padding:18px;margin:0;width:100%}
+.services-page .story pre{font-size:12px;line-height:1.7}
+.services-page .conditions-intro{font-size:16px;line-height:1.7;margin-bottom:26px}
+.services-page .condition-copy{font-size:15px;line-height:1.7;padding-bottom:20px}
+.services-page .conditions .row span{text-align:left}
+.services-page .story .links{display:flex;flex-wrap:wrap;gap:10px 18px}
+.services-page .story .links a{overflow-wrap:anywhere}
+.services-page #end{padding:26px var(--pad)}
+}
+@media(max-width:380px){
+.services-page .index,.services-page .story{padding-left:5vw;padding-right:5vw}
+.services-page .row{grid-template-columns:20px minmax(0,1fr) 16px;gap:7px}
+.services-page .row strong{font-size:16px}
+.services-page .story h2{font-size:31px}
 }
 </style>
 <script defer src="/v/gsap.min.js"></script><script defer src="/v/anime.min.js"></script><script defer src="/engine/site.js"></script><script defer src="/engine/score.js"></script><script defer src="/engine/lava.js"></script><script defer src="/engine/field.js"></script><script defer src="/engine/sculpt.js"></script><script defer src="/engine/routes.js"></script>
 </head>
-<body id="entry" data-scene="" class="inside">
+<body id="entry" data-scene="" class="inside services-page">
 <a class="skip" href="#main">Skip navigation</a>
 <header><a class="logo" href="/" aria-label="Home"><img alt="" src="/engine/yw.svg"><span>Home</span></a>
 <nav><a href="/work/">Work</a><a href="/about/">About</a><a href="/writing/">Writing</a><a href="/work/saturday/">Studio</a><a href="/services/" aria-current="page">Services</a></nav><a class="contact" href="/contact/">Contact ↗</a></header>
 <main id="main">
 <section class="index">
-<small>RezSat &nbsp; / &nbsp; Independent software engineering</small>
+<small>Independent software engineering · Sri Lanka / Worldwide</small>
 <h1>Services<em>.</em></h1>
-<p class="copy" style="max-width:760px;font-size:clamp(19px,2.1vw,28px);line-height:1.5;color:#c4c3c7;margin:0 0 5vw">Your AI built the first draft. I help turn existing web applications into software that is coherent, maintainable and ready for real users.</p>
+<p class="copy" style="max-width:760px;font-size:clamp(19px,2.1vw,28px);line-height:1.5;color:#c4c3c7;margin:0 0 5vw">I work on existing web applications that need a careful engineering pass: confusing interfaces, fragile code, slow pages, unreliable workflows or a product that has outgrown its first implementation. AI-generated code is welcome. The job is to understand it, fix what matters and leave the product easier to work on.</p>
 <a class="row article" href="#assessment"><small>01</small><strong>Engineering assessment</strong><span>From $1,500</span><b>↘</b></a>
 <a class="row article" href="#rescue"><small>02</small><strong>Product rescue</strong><span>From $5,000</span><b>↘</b></a>
 <a class="row article" href="#partnership"><small>03</small><strong>Product engineering</strong><span>From $3,000 / month</span><b>↘</b></a>
@@ -34,7 +72,7 @@ html { scroll-behavior: smooth; }
 </section>
 
 <section class="story" id="assessment">
-<div><small>01 / Diagnose before changing</small><h2>Engineering assessment<em>.</em></h2><p>A structured review of an existing web application. Find the problems that matter, understand their impact and leave with a prioritised plan instead of a vague list of suggestions.</p><p>Includes product and UX review, codebase and architecture review, production-risk assessment, a written findings report and a walkthrough.</p><p><strong>From $1,500</strong></p><div class="links"><a href="mailto:wasurayehan@gmail.com?subject=Engineering%20assessment%20enquiry">Discuss an assessment ↗</a></div></div>
+<div><small>01 / Understand the code before changing it</small><h2>Engineering assessment<em>.</em></h2><p>For a product that works in places but feels unreliable, inconsistent or difficult to extend. I inspect the application, trace important user flows and review the code that supports them.</p><p>You receive a prioritised report covering usability, architecture, data flow, performance and delivery risks, with specific recommendations. This is an assessment, not an open-ended implementation project.</p><p><strong>From $1,500</strong></p><div class="links"><a href="mailto:wasurayehan@gmail.com?subject=Engineering%20assessment%20enquiry">Discuss an assessment ↗</a></div></div>
 <aside><small>DELIVERABLES</small><pre>01  Product review
 02  UX & interaction findings
 03  Architecture review
@@ -44,7 +82,7 @@ html { scroll-behavior: smooth; }
 </section>
 
 <section class="story" id="rescue">
-<div><small>02 / Improve the product</small><h2>Product rescue<em>.</em></h2><p>Hands-on engineering to address the most important issues uncovered in an existing application. The work is scoped around agreed outcomes, not unlimited feature requests.</p><p>May include interface and interaction improvements, targeted refactoring, API and database fixes, performance work, error handling, tests and deployment support.</p><p><strong>From $5,000</strong></p><div class="links"><a href="mailto:wasurayehan@gmail.com?subject=Product%20rescue%20enquiry">Discuss a rescue project ↗</a></div></div>
+<div><small>02 / Fix the parts holding it back</small><h2>Product rescue<em>.</em></h2><p>When the assessment points to problems that need hands-on work, I take on a defined set of fixes. That might mean repairing broken flows, untangling API or database behaviour, reducing unnecessary complexity, improving load times or making deployment more predictable.</p><p>We agree on the problems to solve and how we will verify each fix before implementation begins. New features outside that scope are estimated separately.</p><p><strong>From $5,000</strong></p><div class="links"><a href="mailto:wasurayehan@gmail.com?subject=Product%20rescue%20enquiry">Discuss a rescue project ↗</a></div></div>
 <aside><small>HOW PROJECTS RUN</small><pre>01  Review & scope
 02  Written proposal
 03  Milestone plan
@@ -54,7 +92,7 @@ html { scroll-behavior: smooth; }
 </section>
 
 <section class="story" id="partnership">
-<div><small>03 / Ongoing work</small><h2>Product engineering partnership<em>.</em></h2><p>Continued engineering support for teams that need a reliable partner to improve an existing web product over time.</p><p>Monthly priorities, available capacity, communication expectations and deliverables are agreed before the engagement begins. This is a reserved engineering relationship, not unlimited on-demand work.</p><p><strong>From $3,000 per month</strong></p><div class="links"><a href="mailto:wasurayehan@gmail.com?subject=Product%20engineering%20partnership">Discuss a partnership ↗</a></div></div>
+<div><small>03 / Keep improving after launch</small><h2>Product engineering partnership<em>.</em></h2><p>For teams with an existing product and a continuing engineering backlog. I work through agreed priorities, maintain the parts already delivered and help make technical decisions as the product changes.</p><p>Capacity, response expectations and monthly deliverables are written down in advance. This is a planned engagement, not an unlimited support line.</p><p><strong>From $3,000 per month</strong></p><div class="links"><a href="mailto:wasurayehan@gmail.com?subject=Product%20engineering%20partnership">Discuss a partnership ↗</a></div></div>
 <aside><small>ENGAGEMENT BASIS</small><pre>01  Monthly scope
 02  Prioritised backlog
 03  Agreed capacity
@@ -63,30 +101,30 @@ html { scroll-behavior: smooth; }
 06  Monthly review</pre><p>Availability is limited. Retainers begin only after responsibilities, capacity and payment terms are agreed in writing.</p></aside>
 </section>
 
-<section class="index" id="conditions">
-<small>04 / Before we begin</small><h1>Good work needs<br>clear boundaries<em>.</em></h1>
+<section class="index conditions" id="conditions">
+<small>04 / Fit and working terms</small><h1>Before we<br>start<em>.</em></h1><p class="conditions-intro">A good project starts with a clear problem, access to the right materials and an agreement on what done means. These are the boundaries I use to keep the work focused.</p>
 <a class="row article" href="#what-i-work-on"><small>01</small><strong>What I work on</strong><span>Web applications</span><b>↗</b></a>
-<p class="story" id="what-i-work-on" style="display:block;padding:2vw 0">Existing SaaS products, dashboards, internal tools and browser-based platforms. AI-generated code is welcome, but AI use is not a requirement.</p>
+<div class="condition-copy" id="what-i-work-on">I work on existing SaaS products, dashboards, internal tools and browser-based applications. The code can be human-written, AI-generated or a mixture. I care about the state of the product, not how its first version was produced.</div>
 <a class="row article" href="#what-i-dont-build"><small>02</small><strong>What I don't build</strong><span>No mobile apps</span><b>↗</b></a>
-<p class="story" id="what-i-dont-build" style="display:block;padding:2vw 0">I do not develop native or cross-platform mobile applications. I do not take on greenfield idea-to-MVP builds, staffing placements or unlimited on-demand development.</p>
+<div class="condition-copy" id="what-i-dont-build">I do not build native or cross-platform mobile apps. I also do not take on idea-stage projects that need an entire first product built from scratch, staff-augmentation placements or undefined work billed by the hour.</div>
 <a class="row article" href="#scope-and-changes"><small>03</small><strong>Scope &amp; changes</strong><span>Written agreement</span><b>↗</b></a>
-<p class="story" id="scope-and-changes" style="display:block;padding:2vw 0">Every engagement requires a written proposal or service agreement defining deliverables, exclusions, timeline, acceptance criteria, revision limits and change-request pricing. Additional requests are separately scoped.</p>
+<div class="condition-copy" id="scope-and-changes">Before work starts, the proposal lists the deliverables, exclusions, schedule, acceptance checks and revision allowance. If the brief changes, I explain the impact on cost and timing and get approval before doing the additional work.</div>
 <a class="row article" href="#payment-terms"><small>04</small><strong>Payment terms</strong><span>Deposit / milestones</span><b>↗</b></a>
-<p class="story" id="payment-terms" style="display:block;padding:2vw 0">Work begins after the agreement is accepted and the initial deposit or milestone is funded. Payment schedule, applicable taxes, transfer fees and final handover conditions are stated in the proposal.</p>
+<div class="condition-copy" id="payment-terms">The payment schedule is part of the proposal. Depending on the project, work starts after an upfront deposit or a funded milestone. Any applicable taxes, bank or transfer fees, and handover conditions are stated before the engagement begins.</div>
 <a class="row article" href="#client-responsibilities"><small>05</small><strong>Client responsibilities</strong><span>Access &amp; backups</span><b>↗</b></a>
-<p class="story" id="client-responsibilities" style="display:block;padding:2vw 0">Clients must have authority to provide code and assets, supply required repository and environment access, maintain backups and identify relevant third-party services.</p>
+<div class="condition-copy" id="client-responsibilities">You must have permission to share the code, designs and other materials. You provide the agreed repository and environment access, keep suitable backups and identify any third-party systems the application depends on.</div>
 <a class="row article" href="#security-and-compliance"><small>06</small><strong>Security &amp; compliance</strong><span>Defined limitations</span><b>↗</b></a>
-<p class="story" id="security-and-compliance" style="display:block;padding:2vw 0">I do not promise software will be completely bug-free, secure or compliant. Formal penetration testing, legal compliance certification and specialist audits are excluded unless expressly included in a signed scope.</p>
+<div class="condition-copy" id="security-and-compliance">Engineering work can reduce known risks, but it cannot guarantee that software is bug-free, secure against every attack or compliant with every law. Penetration tests, legal opinions, certifications and specialist audits are not included unless specifically agreed.</div>
 <a class="row article" href="#third-party-costs"><small>07</small><strong>Third-party costs</strong><span>Charged separately</span><b>↗</b></a>
-<p class="story" id="third-party-costs" style="display:block;padding:2vw 0">Hosting, domains, paid APIs, licences, external specialists and vendor charges are not included unless the proposal explicitly states otherwise.</p>
+<div class="condition-copy" id="third-party-costs">Hosting, domains, paid APIs, software licences and other vendor charges are paid by the client unless the proposal says otherwise. I will flag new costs before adding a paid dependency.</div>
 <a class="row article" href="#confidentiality-and-handover"><small>08</small><strong>Confidentiality &amp; handover</strong><span>Client-owned work</span><b>↗</b></a>
-<p class="story" id="confidentiality-and-handover" style="display:block;padding:2vw 0">Client information and code are treated as confidential. No client work is published as a case study without written permission. Ownership transfer, acceptance review window and any post-delivery warranty are defined in the agreement.</p>
-<p style="color:#aaa;font-size:13px;line-height:1.6;max-width:760px;margin-top:35px">These are service boundaries, not a substitute for a project-specific contract. No engagement is confirmed until scope, schedule, payment terms and responsibilities are accepted in writing.</p>
+<div class="condition-copy" id="confidentiality-and-handover">I do not share private code, credentials or project information. I will not publish a client project or use it as a case study without written permission. The agreement explains when ownership transfers, how delivery is reviewed and what post-delivery support is included.</div>
+<p style="color:#aaa;font-size:13px;line-height:1.6;max-width:760px;margin-top:35px">These points are a starting framework. The project-specific agreement takes precedence and must be accepted by both sides before work is scheduled.</p>
 </section>
 
 <section class="story">
-<div><small>05 / Start a conversation</small><h2>Show me what you've built<em>.</em></h2><p>Send the application URL, explain what is not working and describe the outcome you need. I'll review whether the project fits before proposing a scope.</p><div class="links"><a href="mailto:wasurayehan@gmail.com?subject=Software%20engineering%20enquiry&body=Application%20URL%3A%0AWhat%20needs%20improvement%3A%0ATimeline%3A%0ABudget%3A">Discuss a project ↗</a><a href="/work/">Selected work ↗</a></div></div>
-<aside><small>REZSAT / ENGINEERING</small><h2 style="margin:20px 0">Web products.<br>Made dependable.</h2><p>Independent software engineering from Sri Lanka, working with international clients.</p></aside>
+<div><small>05 / Start a conversation</small><h2>Show me what you've built<em>.</em></h2><p>Send me the application URL, what is currently going wrong and what you need to be different. If the project fits, I’ll come back with questions and a proposed scope. If it does not, I’ll say so before we commit.</p><div class="links"><a href="mailto:wasurayehan@gmail.com?subject=Software%20engineering%20enquiry&body=Application%20URL%3A%0AWhat%20needs%20improvement%3A%0ATimeline%3A%0ABudget%3A">Discuss a project ↗</a><a href="/work/">Selected work ↗</a></div></div>
+<aside><small>REZSAT / ENGINEERING</small><h2 style="margin:20px 0">Existing products.<br>Better engineered.</h2><p>Independent engineering for teams working on web software, from Sri Lanka and across time zones.</p></aside>
 </section>
 </main>
 <footer id="end"><button class="sound" aria-label="Play music" aria-pressed="false" hidden><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="caption">Sound off</span></button><a href="#entry">Back to top ↑</a><button class="thermal" hidden>Pause motion</button></footer>
